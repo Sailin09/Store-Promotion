@@ -6,7 +6,7 @@
   "comment_url": "https://github.com/Sailin09/Store-Promotion/issues/2#issuecomment-7249286364",
   "report_path": "operations/replenishment/daily-report-2026-11-29.md",
   "evidence_path": "operations/replenishment/daily-report-2026-11-29.json",
-  "report_commit": "b78b72db7506fcd7f692fe3b5897d718a563a4fe",
+  "report_commit": "e387463a140ff06735ad88557d2b56701296e694",
   "report_saved": true,
   "issue_body_verified": true,
   "report_readback_exact": true,
@@ -668,12 +668,13 @@
   "publication_snapshot_comment_id": 7249185621,
   "publication_reconciliation_comment_id": 7249192928,
   "first_deficit_followup_status": "completed",
-  "evidence_commit": "b5a80fdf2194768faf00119654b0d7d15b487628",
+  "evidence_commit": "a7a52246b112a72af1457b5dbdb109c3793f0b38",
   "coverage_notes": "Pin history snapshot extends past cutoff and was filtered by published_at. Full scheduler history and all replenishment automation runs were not available; no interval batch or verification JSON was present.",
   "publication_history_covered_through": "2026-11-29T02:03:42.13273Z",
   "publication_snapshot_delay_seconds": 222.133,
   "latest_cloud_operations_post_cutoff_run_id": 46213964153,
   "latest_cloud_operations_post_cutoff_job_id": 141193780395,
   "replenishment_plan_sha": "f2cdd7c4af1661683fe79da2f06617b438d29299",
-  "verify_workflow_sha": "7f7ab3498aa641784b10bbafa53fa8e8635bbd78"
+  "verify_workflow_sha": "7f7ab3498aa641784b10bbafa53fa8e8635bbd78",
+  "report_revision": "plain-markdown"
 }
