@@ -9,11 +9,13 @@ async function main() {
   fs.mkdirSync(out,{recursive:true});
   const latest = fs.readdirSync(base).filter(f=>/^cloud-run-\d+-\d+\.json$/.test(f)).sort().pop();
   const record = JSON.parse(fs.readFileSync(path.join(base,latest)));
-  const plan = record.replenishment_plan ?? record.verification?.replenishment_plan;
-  const capturedAt = Date.parse(record.plan_emitted_at ?? record.observed_at);
+  const plan = record.replenishment_plan ?? record.verify?.replenishment_plan ?? record.verification?.replenishment_plan;
+  const capturedAt = Date.parse(record.plan_emitted_at ?? record.verify?.plan_query_timestamp ?? record.observed_at);
   const age = Date.now() - capturedAt;
   if (!Array.isArray(plan) || !Number.isFinite(age) || age < 0 || age > 86400000) throw Error('fresh_plan_required');
-  const retryAt = record.etsy_access?.retry_not_before ?? record.retry_not_before;
+  const cooldowns = [record.etsy_access?.retry_not_before, record.discovery?.etsy_retry_not_before, record.retry_not_before].filter(x => x != null);
+  if (cooldowns.some(x => !Number.isFinite(Date.parse(x)))) throw Error('invalid_retry_not_before');
+  const retryAt = cooldowns.sort((a,b) => Date.parse(b)-Date.parse(a))[0];
   if (retryAt != null) {
     const cutoff = Date.parse(retryAt);
     if (!Number.isFinite(cutoff)) throw Error('invalid_retry_not_before');
