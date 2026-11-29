@@ -24,9 +24,10 @@
     "workflow": "Verify Supabase Data",
     "latest_automatic_run": {
       "run_id": 45929972769,
-      "attempt": 2,
-      "status": "queued_no_jobs_observed",
-      "note": "The rerun of the skipped workflow_run job was accepted, but the run remained queued with no jobs exposed."
+      "attempt": 1,
+      "event": "workflow_run",
+      "status": "completed",
+      "conclusion": "skipped"
     },
     "latest_successful_job_rerun": {
       "run_id": 45016861552,
@@ -1381,7 +1382,16 @@
           "4334264915"
         ]
       }
-    ]
+    ],
+    "latest_automatic_run_rerun": {
+      "run_id": 45929972769,
+      "attempt": 2,
+      "status": "completed",
+      "conclusion": "startup_failure",
+      "updated_at": "2026-11-29T11:22:56Z",
+      "jobs": [],
+      "note": "GitHub accepted the rerun request, but the rerun ended at startup_failure before creating a job."
+    }
   },
   "latest_batch_exclusion": {
     "path": "operations/replenishment/batch-20261122-051903.json",
@@ -1445,5 +1455,6 @@
     "paused_local_heartbeat": "unchanged",
     "publication_history_and_deduplication": "unchanged",
     "first_deficit_followup": "completed; no additional follow-up logic"
-  }
+  },
+  "audit_updated_at": "2026-11-29T11:23:00Z"
 }
