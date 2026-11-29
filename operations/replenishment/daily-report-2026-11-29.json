@@ -1,0 +1,666 @@
+{
+  "schema_version": 1,
+  "report_date": "2026-11-29",
+  "marker": "<!-- store-promotion-daily:2026-11-29 -->",
+  "logical_interval": {
+    "start_inclusive": "2026-11-28T02:00:00Z",
+    "end_exclusive": "2026-11-29T02:00:00Z",
+    "timezone": "Asia/Shanghai"
+  },
+  "repository": {
+    "full_name": "Sailin09/Store-Promotion",
+    "main_head_before_report_write": "475b9dae141a722759ab9b3254ca13fbd10b12ce"
+  },
+  "previous_state": {
+    "report_date": "2026-11-28",
+    "last_successful_cutoff": "2026-11-28T02:00:00Z",
+    "comment_id": 7232187020
+  },
+  "publication": {
+    "snapshot_time": "2026-11-29T02:03:42.13273Z",
+    "snapshot_comment_id": 7249185621,
+    "pin_history_covered_through": "2026-11-29T02:03:42.13273Z",
+    "interval_pin_count": 5,
+    "by_account": {
+      "P1": 3,
+      "P2": 0,
+      "P3": 2,
+      "P4": 0,
+      "P5": 0
+    },
+    "pending_at_snapshot": {
+      "P1": 33,
+      "P2": 0,
+      "P3": 2,
+      "P4": 0,
+      "P5": 0
+    },
+    "pins": [
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "beou",
+        "listing_id": "4513492864",
+        "pin_id": "801218590010061169",
+        "published_at": "2026-11-28T02:05:02.19616+00:00",
+        "beijing": "2026-11-28 10:05:02.196160"
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "TunaMunStudio",
+        "listing_id": "4532871582",
+        "pin_id": "801218590010067490",
+        "published_at": "2026-11-28T13:00:05.521551+00:00",
+        "beijing": "2026-11-28 21:00:05.521551"
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "Chtte",
+        "listing_id": "4577559034",
+        "pin_id": "801218590010075794",
+        "published_at": "2026-11-29T00:00:05.534343+00:00",
+        "beijing": "2026-11-29 08:00:05.534343"
+      },
+      {
+        "account": "P3",
+        "handle": "mydecorshop",
+        "shop": "CellaHo",
+        "listing_id": "4362240382",
+        "pin_id": "499618152434483997",
+        "published_at": "2026-11-28T13:05:03.62465+00:00",
+        "beijing": "2026-11-28 21:05:03.624650"
+      },
+      {
+        "account": "P3",
+        "handle": "mydecorshop",
+        "shop": "LoomGoStudio",
+        "listing_id": "4442565893",
+        "pin_id": "499618152434487476",
+        "published_at": "2026-11-29T00:10:03.2347+00:00",
+        "beijing": "2026-11-29 08:10:03.234700"
+      }
+    ],
+    "scheduler_history_complete": false
+  },
+  "publisher_workflow_runs": [
+    {
+      "run_id": 46099381542,
+      "job_id": 140838106341,
+      "status": "idle",
+      "published": 0
+    },
+    {
+      "run_id": 46141679317,
+      "job_id": 140968774421,
+      "status": "idle",
+      "reason": "outside_publish_window",
+      "published": 0
+    },
+    {
+      "run_id": 46184655076,
+      "job_id": 141101733039,
+      "status": "idle",
+      "reason": "outside_publish_window",
+      "published": 0
+    },
+    {
+      "run_id": 46210559180,
+      "job_id": 141183088767,
+      "status": "idle",
+      "published": 0
+    }
+  ],
+  "replenishment": {
+    "confirmed_new_materials": 0,
+    "full_interval_run_history_complete": false,
+    "interval_cloud_run_file": "operations/replenishment/cloud-run-20261128-051754.json",
+    "latest_automation_run": {
+      "id": "920d7ba6-4edc-832a-87bd-254448366b03",
+      "scheduled_for": "2026-11-28T23:15:00Z",
+      "started_at": "2026-11-28T23:12:48.865242Z",
+      "completed_at": "2026-11-28T23:15:28.252796Z",
+      "candidates_observed": 0,
+      "visual_verified": 0,
+      "inserted": "not_run",
+      "retry_inserted": "not_run"
+    },
+    "first_deficit_followup": {
+      "status": "completed",
+      "first_inserted": 2,
+      "retry_inserted": 0,
+      "remaining_deficit": 0,
+      "completed_at": "2026-10-23T13:52:56.578Z"
+    },
+    "post_cutoff_capture": {
+      "run_id": 46213948113,
+      "job_id": 141193631736,
+      "status": "failure",
+      "http_status": 403,
+      "retry_not_before": "2026-11-30T02:03:14.840Z",
+      "artifact_id": 15291485006
+    }
+  },
+  "inventory": {
+    "verify_run_id": 45016861552,
+    "verify_attempt": 32,
+    "verify_job_id": 141194345918,
+    "started_at": "2026-11-29T02:05:48Z",
+    "completed_at": "2026-11-29T02:06:02Z",
+    "database_count_time": "2026-11-29T02:05:58.2626165Z",
+    "replenishment_plan_time_start": "2026-11-29T02:05:58.9858549Z",
+    "replenishment_plan_time_end": "2026-11-29T02:05:58.9984838Z",
+    "target_per_route": 3,
+    "totals": {
+      "routes": 32,
+      "usable": 34,
+      "target": 96,
+      "deficit": 62,
+      "unique_known_listing_ids": 584,
+      "zero_stock_routes": 13,
+      "one_stock_routes": 10,
+      "two_stock_routes": 3,
+      "target_met_routes": 6
+    },
+    "by_account": {
+      "P1": {
+        "handle": "icyndizhang",
+        "usable": 32,
+        "target": 54,
+        "deficit": 22
+      },
+      "P2": {
+        "handle": "sailing_981",
+        "usable": 0,
+        "target": 18,
+        "deficit": 18
+      },
+      "P3": {
+        "handle": "mydecorshop",
+        "usable": 2,
+        "target": 9,
+        "deficit": 7
+      },
+      "P4": {
+        "handle": "cindyzhang62",
+        "usable": 0,
+        "target": 9,
+        "deficit": 9
+      },
+      "P5": {
+        "handle": "ivy5205",
+        "usable": 0,
+        "target": 6,
+        "deficit": 6
+      }
+    },
+    "database_counts": {
+      "shops": 30,
+      "classified_shops": 30,
+      "products": 584,
+      "pinterest_variants": 584,
+      "facebook_variants": 584,
+      "draft_queue": 246,
+      "active_mappings": 32,
+      "pinterest_accounts": 5,
+      "pinterest_routed_queue": 584
+    },
+    "routes": [
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "AmyHomeCrafts",
+        "board_id": "801218658646993070",
+        "usable": 2,
+        "target": 3,
+        "deficit": 1,
+        "categories": [
+          "Cafe Curtains",
+          "Floral Curtains",
+          "Sheer Curtains",
+          "Table Linens"
+        ]
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "beou",
+        "board_id": "801218658646993070",
+        "usable": 2,
+        "target": 3,
+        "deficit": 1,
+        "categories": [
+          "Chair Cushions & Seat Pads",
+          "Tie-Up & Balloon Shades"
+        ]
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "ChicDecorHK",
+        "board_id": "801218658646993070",
+        "usable": 3,
+        "target": 3,
+        "deficit": 0,
+        "categories": [
+          "Roman Shades",
+          "Striped Curtains",
+          "Tie-Up & Balloon Shades"
+        ]
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "Chtte",
+        "board_id": "801218658646993070",
+        "usable": 0,
+        "target": 3,
+        "deficit": 3,
+        "categories": [
+          "Chair Cushions & Seat Pads"
+        ]
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "CustomCurtainsStudio",
+        "board_id": "801218658646993070",
+        "usable": 3,
+        "target": 3,
+        "deficit": 0,
+        "categories": [
+          "Sheer Curtains",
+          "Tie-Up & Balloon Shades"
+        ]
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "DanyHomeDesign",
+        "board_id": "801218658646993070",
+        "usable": 3,
+        "target": 3,
+        "deficit": 0,
+        "categories": [
+          "Blackout Curtains",
+          "Floral Curtains",
+          "Sheer Curtains"
+        ]
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "FrenchStyleDecor",
+        "board_id": "801218658646993070",
+        "usable": 3,
+        "target": 3,
+        "deficit": 0,
+        "categories": [
+          "Decorative Pillow Covers",
+          "Vintage Aprons"
+        ]
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "GavinHome",
+        "board_id": "801218658646993070",
+        "usable": 1,
+        "target": 3,
+        "deficit": 2,
+        "categories": [
+          "Cafe Curtains",
+          "Sheer Curtains"
+        ]
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "HeyDream",
+        "board_id": "801218658646993070",
+        "usable": 1,
+        "target": 3,
+        "deficit": 2,
+        "categories": [
+          "Decorative Pillows",
+          "Sheer Curtains"
+        ]
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "KorusStore",
+        "board_id": "801218658646993070",
+        "usable": 2,
+        "target": 3,
+        "deficit": 1,
+        "categories": [
+          "Blackout Curtains",
+          "Floral Curtains"
+        ]
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "MiraKiuStudio",
+        "board_id": "801218658646993070",
+        "usable": 1,
+        "target": 3,
+        "deficit": 2,
+        "categories": [
+          "Vintage Aprons"
+        ]
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "NiceCraftStudioHK",
+        "board_id": "801218658646993070",
+        "usable": 3,
+        "target": 3,
+        "deficit": 0,
+        "categories": [
+          "Sheer Curtains",
+          "Table Linens"
+        ]
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "Parkermo",
+        "board_id": "801218658646993070",
+        "usable": 1,
+        "target": 3,
+        "deficit": 2,
+        "categories": [
+          "Cafe Curtains",
+          "Farmhouse Curtains",
+          "Linen Curtains"
+        ]
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "ShirieHomeShow",
+        "board_id": "801218658646993070",
+        "usable": 1,
+        "target": 3,
+        "deficit": 2,
+        "categories": [
+          "Blackout Curtains",
+          "French Country Curtains",
+          "Sheer Curtains"
+        ]
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "SobiaStudio",
+        "board_id": "801218658646993070",
+        "usable": 1,
+        "target": 3,
+        "deficit": 2,
+        "categories": [
+          "Cafe Curtains",
+          "Floral Curtains",
+          "Tie-Up & Balloon Shades"
+        ]
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "StellaGoodsGifts",
+        "board_id": "801218658646993070",
+        "usable": 1,
+        "target": 3,
+        "deficit": 2,
+        "categories": [
+          "Decorative Pillow Covers"
+        ]
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "TunaMunStudio",
+        "board_id": "801218658646993070",
+        "usable": 1,
+        "target": 3,
+        "deficit": 2,
+        "categories": [
+          "Cabinet Curtains",
+          "Cafe Curtains"
+        ]
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "WOGOL",
+        "board_id": "801218658646993070",
+        "usable": 3,
+        "target": 3,
+        "deficit": 0,
+        "categories": [
+          "Cafe Curtains",
+          "Curtains",
+          "Linen Curtains",
+          "Noren Curtains"
+        ]
+      },
+      {
+        "account": "P2",
+        "handle": "sailing_981",
+        "shop": "Adamideal",
+        "board_id": "863494997243989843",
+        "usable": 0,
+        "target": 3,
+        "deficit": 3,
+        "categories": [
+          "Desk Organization",
+          "Wooden Home Organization"
+        ]
+      },
+      {
+        "account": "P2",
+        "handle": "sailing_981",
+        "shop": "HibiChStudio",
+        "board_id": "863494997243989843",
+        "usable": 0,
+        "target": 3,
+        "deficit": 3,
+        "categories": [
+          "Wall & Door Organizers"
+        ]
+      },
+      {
+        "account": "P2",
+        "handle": "sailing_981",
+        "shop": "KoltCraftStudio",
+        "board_id": "863494997243989843",
+        "usable": 0,
+        "target": 3,
+        "deficit": 3,
+        "categories": [
+          "Home Storage",
+          "Wooden Hangers"
+        ]
+      },
+      {
+        "account": "P2",
+        "handle": "sailing_981",
+        "shop": "LambertHouse",
+        "board_id": "863494997243989843",
+        "usable": 0,
+        "target": 3,
+        "deficit": 3,
+        "categories": [
+          "Closet Organization"
+        ]
+      },
+      {
+        "account": "P2",
+        "handle": "sailing_981",
+        "shop": "MiawoodStudio",
+        "board_id": "863494997243989843",
+        "usable": 0,
+        "target": 3,
+        "deficit": 3,
+        "categories": [
+          "Wooden Hangers"
+        ]
+      },
+      {
+        "account": "P2",
+        "handle": "sailing_981",
+        "shop": "WoodHomeLiang",
+        "board_id": "863494997243989843",
+        "usable": 0,
+        "target": 3,
+        "deficit": 3,
+        "categories": [
+          "Closet Organization",
+          "Wooden Hangers"
+        ]
+      },
+      {
+        "account": "P3",
+        "handle": "mydecorshop",
+        "shop": "CellaHo",
+        "board_id": "499618221101238533",
+        "usable": 1,
+        "target": 3,
+        "deficit": 2,
+        "categories": [
+          "Embroidered Fabric",
+          "Home Decor Fabric"
+        ]
+      },
+      {
+        "account": "P3",
+        "handle": "mydecorshop",
+        "shop": "Chtte",
+        "board_id": "499618221101215211",
+        "usable": 0,
+        "target": 3,
+        "deficit": 3,
+        "categories": [
+          "Chair Cushions & Seat Pads"
+        ]
+      },
+      {
+        "account": "P3",
+        "handle": "mydecorshop",
+        "shop": "LoomGoStudio",
+        "board_id": "499618221101238533",
+        "usable": 1,
+        "target": 3,
+        "deficit": 2,
+        "categories": [
+          "Home Decor Fabric",
+          "Jacquard Fabric",
+          "Silk & Organza Fabric"
+        ]
+      },
+      {
+        "account": "P4",
+        "handle": "cindyzhang62",
+        "shop": "ChicDecorHK",
+        "board_id": "675399344058025061",
+        "usable": 0,
+        "target": 3,
+        "deficit": 3,
+        "categories": [
+          "Seashell Jewelry"
+        ]
+      },
+      {
+        "account": "P4",
+        "handle": "cindyzhang62",
+        "shop": "PearlsTreasuresArt",
+        "board_id": "675399344058025061",
+        "usable": 0,
+        "target": 3,
+        "deficit": 3,
+        "categories": [
+          "Seashell Jewelry"
+        ]
+      },
+      {
+        "account": "P4",
+        "handle": "cindyzhang62",
+        "shop": "QuGifts",
+        "board_id": "675399344056772225",
+        "usable": 0,
+        "target": 3,
+        "deficit": 3,
+        "categories": [
+          "Coastal Home Decor",
+          "Wall Decor"
+        ]
+      },
+      {
+        "account": "P5",
+        "handle": "ivy5205",
+        "shop": "NinaJiaStudio",
+        "board_id": "713820678377803445",
+        "usable": 0,
+        "target": 3,
+        "deficit": 3,
+        "categories": [
+          "Cosmetic Bags",
+          "Shoulder Bags",
+          "Textile Bags"
+        ]
+      },
+      {
+        "account": "P5",
+        "handle": "ivy5205",
+        "shop": "NngGoods",
+        "board_id": "713820678377803412",
+        "usable": 0,
+        "target": 3,
+        "deficit": 3,
+        "categories": [
+          "Cabinet Knobs & Pulls"
+        ]
+      }
+    ]
+  },
+  "cloud_operations": [
+    {
+      "run_id": 46153476600,
+      "job_id": 141005079799,
+      "mode": "stock",
+      "status": "success",
+      "deficit": 59
+    },
+    {
+      "run_id": 46190569482,
+      "job_id": 141120272289,
+      "mode": "evening",
+      "status": "failure",
+      "artifact_id": 15280684179,
+      "reason": "Cloud report failed; inspect workflow steps"
+    },
+    {
+      "run_id": 46198409256,
+      "job_id": 141144888472,
+      "mode": "stock",
+      "status": "success",
+      "deficit": 59
+    },
+    {
+      "run_id": 46213964153,
+      "job_id": 141193780395,
+      "status": "success",
+      "timing": "post_cutoff"
+    }
+  ],
+  "issue_delivery": {
+    "issue_number": 2,
+    "comment_id": 7249286364,
+    "comment_url": "https://github.com/Sailin09/Store-Promotion/issues/2#issuecomment-7249286364",
+    "report_path": "operations/replenishment/daily-report-2026-11-29.md"
+  },
+  "report_commit": "b78b72db7506fcd7f692fe3b5897d718a563a4fe"
+}
