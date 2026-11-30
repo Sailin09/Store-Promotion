@@ -1,0 +1,653 @@
+{
+  "schema_version": 1,
+  "report_date": "2026-11-30",
+  "report_path": "operations/replenishment/daily-report-2026-11-30.md",
+  "evidence_path": "operations/replenishment/daily-report-2026-11-30.json",
+  "repository": "Sailin09/Store-Promotion",
+  "main_head_before_report_write": "28269542e2e4f1f7440a964bc257d486cdee3f50",
+  "previous_successful_cutoff": "2026-11-29T02:00:00Z",
+  "interval": {
+    "start_inclusive": "2026-11-29T02:00:00Z",
+    "end_exclusive": "2026-11-30T02:00:00Z",
+    "timezone": "Asia/Shanghai"
+  },
+  "verification": {
+    "run_id": 45016861552,
+    "attempt": 38,
+    "job_id": 141583525452,
+    "event": "push",
+    "started_at": "2026-11-30T02:00:59Z",
+    "actual_verified_at": "2026-11-30T02:01:09.9422134Z",
+    "database_counts_at": "2026-11-30T02:01:09.4392433Z",
+    "replenishment_plan_at": "2026-11-30T02:01:09.6923714Z",
+    "checkout_sha": "08bd574e693260093ec58af508fbad2ecba2bb03",
+    "current_main_plan_sql_sha": "f2cdd7c4af1661683fe79da2f06617b438d29299",
+    "current_main_verify_workflow_sha": "7f7ab3498aa641784b10bbafa53fa8e8635bbd78",
+    "queue_inspection": "skipped because event=push",
+    "scheduler_inspection": "skipped because event=push",
+    "conclusion": "success"
+  },
+  "publication": {
+    "snapshot_time": "2026-11-30T02:03:14.146329Z",
+    "snapshot_run_id": 46338421692,
+    "snapshot_comment_id": 7266666011,
+    "reconciliation_comment_id": 7266696766,
+    "published_at_filter": {
+      "start_inclusive": "2026-11-29T02:00:00Z",
+      "end_exclusive": "2026-11-30T02:00:00Z"
+    },
+    "pins": [
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "HeyDream",
+        "listing_id": "1812173937",
+        "pin_id": "801218590010077703",
+        "pin_url": "https://www.pinterest.com/pin/801218590010077703/",
+        "published_at": "2026-11-29T02:05:03.707758+00:00",
+        "beijing": "2026-11-29 10:05:03.707758 +08:00"
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "CustomCurtainsStudio",
+        "listing_id": "4615365890",
+        "pin_id": "801218590010083945",
+        "pin_url": "https://www.pinterest.com/pin/801218590010083945/",
+        "published_at": "2026-11-29T13:00:05.545625+00:00",
+        "beijing": "2026-11-29 21:00:05.545625 +08:00"
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "FrenchStyleDecor",
+        "listing_id": "4586340988",
+        "pin_id": "801218590010093669",
+        "pin_url": "https://www.pinterest.com/pin/801218590010093669/",
+        "published_at": "2026-11-30T00:00:03.564457+00:00",
+        "beijing": "2026-11-30 08:00:03.564457 +08:00"
+      },
+      {
+        "account": "P3",
+        "handle": "mydecorshop",
+        "shop": "CellaHo",
+        "listing_id": "4362868081",
+        "pin_id": "499618152434490310",
+        "pin_url": "https://www.pinterest.com/pin/499618152434490310/",
+        "published_at": "2026-11-29T13:10:03.020786+00:00",
+        "beijing": "2026-11-29 21:10:03.020786 +08:00"
+      },
+      {
+        "account": "P3",
+        "handle": "mydecorshop",
+        "shop": "LoomGoStudio",
+        "listing_id": "4364584865",
+        "pin_id": "499618152434493910",
+        "pin_url": "https://www.pinterest.com/pin/499618152434493910/",
+        "published_at": "2026-11-30T00:15:03.146669+00:00",
+        "beijing": "2026-11-30 08:15:03.146669 +08:00"
+      }
+    ],
+    "counts": {
+      "P1": 3,
+      "P2": 0,
+      "P3": 2,
+      "P4": 0,
+      "P5": 0,
+      "total": 5
+    },
+    "pending_at_snapshot": {
+      "P1": 30,
+      "P2": 0,
+      "P3": 0,
+      "P4": 0,
+      "P5": 0
+    },
+    "unique_pin_ids": 5,
+    "coverage_complete_for_interval": true,
+    "scheduler_logs_complete": false,
+    "post_cutoff_scheduler_sample": {
+      "time": "2026-11-30T02:00:00.079922Z",
+      "status": "pending",
+      "counted": false
+    }
+  },
+  "publisher_workflows": [
+    {
+      "run_id": 46252360031,
+      "job_id": 141313247039,
+      "status": "idle",
+      "reason": "outside_publish_window",
+      "published": 0
+    },
+    {
+      "run_id": 46299825679,
+      "job_id": 141461944818,
+      "status": "idle",
+      "reason": "outside_publish_window",
+      "published": 0
+    },
+    {
+      "run_id": 46334794043,
+      "job_id": 141572528947,
+      "status": "idle",
+      "published": 0
+    }
+  ],
+  "replenishment": {
+    "cloud_runs": [
+      {
+        "file": "cloud-run-20261129-051207.json",
+        "time": "2026-11-29T05:12:07Z",
+        "attempt": 33,
+        "job": 141237519826,
+        "stock": "34/96",
+        "deficit": 62
+      },
+      {
+        "file": "cloud-run-20261129-112208.json",
+        "time": "2026-11-29T11:22:08Z",
+        "attempt": 34,
+        "job": 141327336722,
+        "stock": "34/96",
+        "deficit": 62
+      },
+      {
+        "file": "cloud-run-20261129-171534.json",
+        "time": "2026-11-29T17:15:34Z",
+        "attempt": 35,
+        "job": 141426677925,
+        "stock": "32/96",
+        "deficit": 64
+      },
+      {
+        "file": "cloud-run-20261129-231426.json",
+        "time": "2026-11-29T23:14:26Z",
+        "attempt": 36,
+        "job": 141532555296,
+        "stock": "32/96",
+        "deficit": 64
+      }
+    ],
+    "interval_batch_files": [],
+    "interval_verification_files": [],
+    "new_materials": [],
+    "observed_uningested_candidates": 0,
+    "first_inserted": "not_run",
+    "idempotent_retry_inserted_zero": "not_run",
+    "queue_status": "not_run",
+    "snapshot_matches": "not_run",
+    "capture_failure_in_interval": {
+      "run_id": 46213948113,
+      "job_id": 141193631736,
+      "time": "2026-11-29T02:02:55Z",
+      "http_status": 403,
+      "retry_not_before": "2026-11-30T02:03:14.840Z"
+    },
+    "capture_failure_post_cutoff": {
+      "run_id": 46338563430,
+      "job_id": 141584535974,
+      "time": "2026-11-30T02:04:05Z",
+      "http_status": 403,
+      "retry_not_before": "2026-12-01T02:04:42.913Z"
+    },
+    "latest_actual_replenish_workflow": {
+      "run_id": 44988950045,
+      "job_id": 137105705490,
+      "time": "2026-11-22T05:20:06Z",
+      "within_interval": false
+    },
+    "automation": {
+      "id": "6adb18502ca08191b0b05f436915aee4",
+      "enabled": true,
+      "last_run_id": "c19c79df-a1a0-8330-9c07-adb9f2060139",
+      "last_completed_at": "2026-11-29T23:18:48.563245Z",
+      "next_run_time": "2026-11-30T05:15:00Z"
+    },
+    "first_deficit_followup": {
+      "status": "completed",
+      "first_inserted": 2,
+      "retry_inserted": 0,
+      "remaining_deficit": 0,
+      "completed_at": "2026-10-23T13:52:56.578Z"
+    }
+  },
+  "stock_snapshot": {
+    "data_at": "2026-11-30T02:01:09.6923714Z",
+    "routes": [
+      {
+        "account": "P2",
+        "handle": "sailing_981",
+        "shop": "Adamideal",
+        "board_id": "863494997243989843",
+        "usable": 0,
+        "target": 3,
+        "deficit": 3
+      },
+      {
+        "account": "P3",
+        "handle": "mydecorshop",
+        "shop": "CellaHo",
+        "board_id": "499618221101238533",
+        "usable": 0,
+        "target": 3,
+        "deficit": 3
+      },
+      {
+        "account": "P4",
+        "handle": "cindyzhang62",
+        "shop": "ChicDecorHK",
+        "board_id": "675399344058025061",
+        "usable": 0,
+        "target": 3,
+        "deficit": 3
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "Chtte",
+        "board_id": "801218658646993070",
+        "usable": 0,
+        "target": 3,
+        "deficit": 3
+      },
+      {
+        "account": "P3",
+        "handle": "mydecorshop",
+        "shop": "Chtte",
+        "board_id": "499618221101215211",
+        "usable": 0,
+        "target": 3,
+        "deficit": 3
+      },
+      {
+        "account": "P2",
+        "handle": "sailing_981",
+        "shop": "HibiChStudio",
+        "board_id": "863494997243989843",
+        "usable": 0,
+        "target": 3,
+        "deficit": 3
+      },
+      {
+        "account": "P2",
+        "handle": "sailing_981",
+        "shop": "KoltCraftStudio",
+        "board_id": "863494997243989843",
+        "usable": 0,
+        "target": 3,
+        "deficit": 3
+      },
+      {
+        "account": "P2",
+        "handle": "sailing_981",
+        "shop": "LambertHouse",
+        "board_id": "863494997243989843",
+        "usable": 0,
+        "target": 3,
+        "deficit": 3
+      },
+      {
+        "account": "P3",
+        "handle": "mydecorshop",
+        "shop": "LoomGoStudio",
+        "board_id": "499618221101238533",
+        "usable": 0,
+        "target": 3,
+        "deficit": 3
+      },
+      {
+        "account": "P2",
+        "handle": "sailing_981",
+        "shop": "MiawoodStudio",
+        "board_id": "863494997243989843",
+        "usable": 0,
+        "target": 3,
+        "deficit": 3
+      },
+      {
+        "account": "P5",
+        "handle": "ivy5205",
+        "shop": "NinaJiaStudio",
+        "board_id": "713820678377803445",
+        "usable": 0,
+        "target": 3,
+        "deficit": 3
+      },
+      {
+        "account": "P5",
+        "handle": "ivy5205",
+        "shop": "NngGoods",
+        "board_id": "713820678377803412",
+        "usable": 0,
+        "target": 3,
+        "deficit": 3
+      },
+      {
+        "account": "P4",
+        "handle": "cindyzhang62",
+        "shop": "PearlsTreasuresArt",
+        "board_id": "675399344058025061",
+        "usable": 0,
+        "target": 3,
+        "deficit": 3
+      },
+      {
+        "account": "P4",
+        "handle": "cindyzhang62",
+        "shop": "QuGifts",
+        "board_id": "675399344056772225",
+        "usable": 0,
+        "target": 3,
+        "deficit": 3
+      },
+      {
+        "account": "P2",
+        "handle": "sailing_981",
+        "shop": "WoodHomeLiang",
+        "board_id": "863494997243989843",
+        "usable": 0,
+        "target": 3,
+        "deficit": 3
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "GavinHome",
+        "board_id": "801218658646993070",
+        "usable": 1,
+        "target": 3,
+        "deficit": 2
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "HeyDream",
+        "board_id": "801218658646993070",
+        "usable": 1,
+        "target": 3,
+        "deficit": 2
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "MiraKiuStudio",
+        "board_id": "801218658646993070",
+        "usable": 1,
+        "target": 3,
+        "deficit": 2
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "Parkermo",
+        "board_id": "801218658646993070",
+        "usable": 1,
+        "target": 3,
+        "deficit": 2
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "ShirieHomeShow",
+        "board_id": "801218658646993070",
+        "usable": 1,
+        "target": 3,
+        "deficit": 2
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "SobiaStudio",
+        "board_id": "801218658646993070",
+        "usable": 1,
+        "target": 3,
+        "deficit": 2
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "StellaGoodsGifts",
+        "board_id": "801218658646993070",
+        "usable": 1,
+        "target": 3,
+        "deficit": 2
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "TunaMunStudio",
+        "board_id": "801218658646993070",
+        "usable": 1,
+        "target": 3,
+        "deficit": 2
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "AmyHomeCrafts",
+        "board_id": "801218658646993070",
+        "usable": 2,
+        "target": 3,
+        "deficit": 1
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "beou",
+        "board_id": "801218658646993070",
+        "usable": 2,
+        "target": 3,
+        "deficit": 1
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "CustomCurtainsStudio",
+        "board_id": "801218658646993070",
+        "usable": 2,
+        "target": 3,
+        "deficit": 1
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "FrenchStyleDecor",
+        "board_id": "801218658646993070",
+        "usable": 2,
+        "target": 3,
+        "deficit": 1
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "KorusStore",
+        "board_id": "801218658646993070",
+        "usable": 2,
+        "target": 3,
+        "deficit": 1
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "ChicDecorHK",
+        "board_id": "801218658646993070",
+        "usable": 3,
+        "target": 3,
+        "deficit": 0
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "DanyHomeDesign",
+        "board_id": "801218658646993070",
+        "usable": 3,
+        "target": 3,
+        "deficit": 0
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "NiceCraftStudioHK",
+        "board_id": "801218658646993070",
+        "usable": 3,
+        "target": 3,
+        "deficit": 0
+      },
+      {
+        "account": "P1",
+        "handle": "icyndizhang",
+        "shop": "WOGOL",
+        "board_id": "801218658646993070",
+        "usable": 3,
+        "target": 3,
+        "deficit": 0
+      }
+    ],
+    "totals": {
+      "usable": 30,
+      "target": 96,
+      "deficit": 66
+    },
+    "distribution": {
+      "zero": 15,
+      "one": 8,
+      "two": 5,
+      "three": 4
+    },
+    "by_account": {
+      "P1": {
+        "routes": 18,
+        "usable": 30,
+        "target": 54,
+        "deficit": 24
+      },
+      "P2": {
+        "routes": 6,
+        "usable": 0,
+        "target": 18,
+        "deficit": 18
+      },
+      "P3": {
+        "routes": 3,
+        "usable": 0,
+        "target": 9,
+        "deficit": 9
+      },
+      "P4": {
+        "routes": 3,
+        "usable": 0,
+        "target": 9,
+        "deficit": 9
+      },
+      "P5": {
+        "routes": 2,
+        "usable": 0,
+        "target": 6,
+        "deficit": 6
+      }
+    },
+    "database_counts": {
+      "shops": 30,
+      "products": 584,
+      "pinterest_variants": 584,
+      "facebook_variants": 584,
+      "draft_queue": 246,
+      "pinterest_accounts": 5,
+      "pinterest_routed_queue": 584
+    },
+    "known_listing_id_occurrences": 629,
+    "unique_known_listing_ids": 584,
+    "cross_route_overlap_occurrences": 45
+  },
+  "cloud_operations": {
+    "in_interval_failure": {
+      "run_id": 46312107759,
+      "job_id": 141500698741,
+      "time": "2026-11-29T21:26Z",
+      "root_cause": "unconfirmed"
+    },
+    "in_interval_recovery": {
+      "run_id": 46321588837,
+      "job_id": 141530819405,
+      "time": "2026-11-29T23:08Z",
+      "mode": "stock",
+      "deficit": 64
+    },
+    "post_cutoff_report": {
+      "run_id": 46338421692,
+      "job_id": 141584179038,
+      "time": "2026-11-30T02:02:40Z",
+      "mode": "stock",
+      "deficit": 66
+    }
+  },
+  "post_cutoff_events": [
+    {
+      "time": "2026-11-30T02:00:00.079922Z",
+      "type": "scheduler_sample",
+      "status": "pending",
+      "counted": false
+    },
+    {
+      "time": "2026-11-30T02:03:14.146329Z",
+      "type": "publication_snapshot",
+      "run_id": 46338421692,
+      "used_for_published_at_filter": true
+    },
+    {
+      "time": "2026-11-30T02:03:38Z",
+      "type": "main_commit",
+      "sha": "28269542e2e4f1f7440a964bc257d486cdee3f50",
+      "message": "Use canonical cloud stock evidence and previous capture cooldown for Etsy verification"
+    },
+    {
+      "time": "2026-11-30T02:04:05Z",
+      "type": "capture_failure",
+      "run_id": 46338563430,
+      "http_status": 403,
+      "retry_not_before": "2026-12-01T02:04:42.913Z"
+    },
+    {
+      "time": "2026-11-30T02:05:27Z",
+      "type": "daily_pin_reconciliation_comment",
+      "comment_id": 7266696766
+    }
+  ],
+  "issue_review": {
+    "number": 3,
+    "title": "Pinterest 2026-10-23 21:35 发布复核",
+    "state": "open",
+    "comments": 0
+  },
+  "issue2": {
+    "comments_read": 214,
+    "marker_exists_before_write": false
+  },
+  "source_blob_shas": {
+    "cloud_operations_md": "18e337e3226eba437ad1f642967f5f070766caab",
+    "first_deficit_followup": "0562ad52c5f2dd152bc77e3e515ecc1cd005461d",
+    "replenishment_plan_sql": "f2cdd7c4af1661683fe79da2f06617b438d29299",
+    "verify_workflow": "7f7ab3498aa641784b10bbafa53fa8e8635bbd78"
+  },
+  "coverage": {
+    "overall_complete": false,
+    "pin_history_complete_for_interval": true,
+    "scheduler_log_coverage_complete": false,
+    "replenishment_discovery_complete": false,
+    "notes": [
+      "Pin history snapshot is after cutoff and filtered by published_at; daily audit comment corroborates all five accounts.",
+      "Scheduler per-attempt logs are partial and Verify push-event rerun skipped scheduler inspection.",
+      "Four interval cloud-run records show no Etsy request, no candidates, and no ingestion.",
+      "No interval batch or verification JSON exists."
+    ]
+  },
+  "protected_systems": {
+    "supabase_auto_publication": "unchanged",
+    "replenishment_automation": "enabled and unchanged",
+    "first_deficit_followup": "completed and unchanged",
+    "local_daily_report_id10": "untouched",
+    "no_publish_or_replenish_actions": true,
+    "no_local_tasks_created": true
+  }
+}
