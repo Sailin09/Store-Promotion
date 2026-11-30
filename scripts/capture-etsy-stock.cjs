@@ -9,11 +9,15 @@ async function main() {
   fs.mkdirSync(out,{recursive:true});
   const latest = fs.readdirSync(base).filter(f=>/^cloud-run-\d+-\d+\.json$/.test(f)).sort().pop();
   const record = JSON.parse(fs.readFileSync(path.join(base,latest)));
-  const plan = record.replenishment_plan ?? record.verify?.replenishment_plan ?? record.verification?.replenishment_plan;
-  const capturedAt = Date.parse(record.plan_emitted_at ?? record.verify?.plan_query_timestamp ?? record.observed_at);
-  const age = Date.now() - capturedAt;
-  if (!Array.isArray(plan) || !Number.isFinite(age) || age < 0 || age > 86400000) throw Error('fresh_plan_required');
-  const cooldowns = [record.etsy_access?.retry_not_before, record.discovery?.etsy_retry_not_before, record.retry_not_before].filter(x => x != null);
+  const stock = JSON.parse(fs.readFileSync(path.join(process.env.RUNNER_TEMP,'stock','report.json')));
+  const plan = stock.stock;
+  const age = Date.now() - Date.parse(stock.final?.captured_at);
+  if (!Array.isArray(plan) || !plan.length || !Number.isFinite(age) || age < 0 || age > 86400000 ||
+      !plan.every(row => Array.isArray(row.known_listing_ids))) throw Error('fresh_plan_required');
+  const priorFile = path.join(process.env.RUNNER_TEMP,'prior','report.json');
+  const prior = fs.existsSync(priorFile) ? JSON.parse(fs.readFileSync(priorFile)) : [];
+  const cooldowns = [...prior.map(row=>row.retry_not_before), record.discovery?.prior_etsy_cooldown?.retry_not_before,
+    record.etsy_access?.retry_not_before,record.discovery?.etsy_retry_not_before,record.retry_not_before].filter(x=>x!=null);
   if (cooldowns.some(x => !Number.isFinite(Date.parse(x)))) throw Error('invalid_retry_not_before');
   const retryAt = cooldowns.sort((a,b) => Date.parse(b)-Date.parse(a))[0];
   if (retryAt != null) {
