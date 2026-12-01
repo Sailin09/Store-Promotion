@@ -1,0 +1,334 @@
+{
+  "schema_version": 1,
+  "verified_at": "2026-12-01T17:13:42Z",
+  "repository": "Sailin09/Store-Promotion",
+  "main_head_before_write": "138ef7ddae54d681e85e9a3c853a6e151b7fda3c",
+  "source_files": {
+    "operations/replenishment/README.md": "64534c1ff5cd422132dd86c13e2793082226c3de",
+    "operations/cloud-operations.md": "18e337e3226eba437ad1f642967f5f070766caab",
+    "docs/shops.md": "c9d98b0a55345ea0ade894323642de4142911132",
+    "scripts/replenishment-plan.sql": "f2cdd7c4af1661683fe79da2f06617b438d29299",
+    "scripts/replenishment-batch.mjs": "83207573c2a92a7b2bcc979e0807ed55b6df14a6",
+    "scripts/ingest-replenishment.mjs": "1a3c7e9adc5b89ef5cb052f439a2e591e37ec9a2",
+    "operations/replenishment/verification-20261023-chtte-and-reserve.json": "6cf8df789efecefca188c2c8c7b14b04ce60e727",
+    "operations/replenishment/first-deficit-followup.json": "0562ad52c5f2dd152bc77e3e515ecc1cd005461d",
+    "operations/replenishment/cloud-capability-20261023.json": "3b65d418988cc29c6691369172c47f524f8105f6",
+    "operations/replenishment/batch-20261122-051903.json": "50367beaba42b6a449da31d2eb642d23aa2abaad",
+    ".github/workflows/verify-supabase.yml": "7f7ab3498aa641784b10bbafa53fa8e8635bbd78"
+  },
+  "latest_batch": {
+    "path": "operations/replenishment/batch-20261122-051903.json",
+    "listing_ids": [
+      "1884132251",
+      "1883988142",
+      "4405714144",
+      "4314290016",
+      "4537650021"
+    ],
+    "all_listing_ids_present_in_fresh_known_listing_ids": true
+  },
+  "verify": {
+    "workflow": "Verify Supabase Data",
+    "run_id": 45016861552,
+    "run_attempt": 47,
+    "job_id": 142832660858,
+    "event": "push",
+    "conclusion": "success",
+    "started_at": "2026-12-01T17:13:21Z",
+    "completed_at": "2026-12-01T17:13:42Z",
+    "workflow_checkout_sha": "08bd574e693260093ec58af508fbad2ecba2bb03",
+    "latest_main_sha": "138ef7ddae54d681e85e9a3c853a6e151b7fda3c",
+    "workflow_file_sha_at_checkout": "7f7ab3498aa641784b10bbafa53fa8e8635bbd78",
+    "workflow_file_sha_on_main": "7f7ab3498aa641784b10bbafa53fa8e8635bbd78",
+    "plan_sql_sha_at_checkout": "f2cdd7c4af1661683fe79da2f06617b438d29299",
+    "plan_sql_sha_on_main": "f2cdd7c4af1661683fe79da2f06617b438d29299",
+    "plan_last_record_at": "2026-12-01T17:13:39.4069492Z",
+    "plan_rows": 32,
+    "target_per_active_route": 3,
+    "totals": {
+      "usable": 25,
+      "target": 96,
+      "deficit": 71
+    },
+    "by_usable": {
+      "0": 18,
+      "1": 6,
+      "2": 5,
+      "3": 3
+    },
+    "accounts": {
+      "P1": {
+        "handle": "icyndizhang",
+        "routes": 18,
+        "usable": 25,
+        "target": 54,
+        "deficit": 29
+      },
+      "P2": {
+        "handle": "sailing_981",
+        "routes": 6,
+        "usable": 0,
+        "target": 18,
+        "deficit": 18
+      },
+      "P3": {
+        "handle": "mydecorshop",
+        "routes": 3,
+        "usable": 0,
+        "target": 9,
+        "deficit": 9
+      },
+      "P4": {
+        "handle": "cindyzhang62",
+        "routes": 3,
+        "usable": 0,
+        "target": 9,
+        "deficit": 9
+      },
+      "P5": {
+        "handle": "ivy5205",
+        "routes": 2,
+        "usable": 0,
+        "target": 6,
+        "deficit": 6
+      }
+    },
+    "zero_stock_routes": [
+      [
+        "Adamideal",
+        "P2"
+      ],
+      [
+        "CellaHo",
+        "P3"
+      ],
+      [
+        "ChicDecorHK",
+        "P4"
+      ],
+      [
+        "Chtte",
+        "P1"
+      ],
+      [
+        "Chtte",
+        "P3"
+      ],
+      [
+        "HibiChStudio",
+        "P2"
+      ],
+      [
+        "KoltCraftStudio",
+        "P2"
+      ],
+      [
+        "LambertHouse",
+        "P2"
+      ],
+      [
+        "LoomGoStudio",
+        "P3"
+      ],
+      [
+        "MiawoodStudio",
+        "P2"
+      ],
+      [
+        "MiraKiuStudio",
+        "P1"
+      ],
+      [
+        "NinaJiaStudio",
+        "P5"
+      ],
+      [
+        "NngGoods",
+        "P5"
+      ],
+      [
+        "Parkermo",
+        "P1"
+      ],
+      [
+        "PearlsTreasuresArt",
+        "P4"
+      ],
+      [
+        "QuGifts",
+        "P4"
+      ],
+      [
+        "SobiaStudio",
+        "P1"
+      ],
+      [
+        "WoodHomeLiang",
+        "P2"
+      ]
+    ],
+    "one_stock_routes": [
+      [
+        "GavinHome",
+        "P1"
+      ],
+      [
+        "HeyDream",
+        "P1"
+      ],
+      [
+        "KorusStore",
+        "P1"
+      ],
+      [
+        "ShirieHomeShow",
+        "P1"
+      ],
+      [
+        "StellaGoodsGifts",
+        "P1"
+      ],
+      [
+        "TunaMunStudio",
+        "P1"
+      ]
+    ],
+    "two_stock_routes": [
+      [
+        "AmyHomeCrafts",
+        "P1"
+      ],
+      [
+        "beou",
+        "P1"
+      ],
+      [
+        "ChicDecorHK",
+        "P1"
+      ],
+      [
+        "CustomCurtainsStudio",
+        "P1"
+      ],
+      [
+        "FrenchStyleDecor",
+        "P1"
+      ]
+    ],
+    "known_listing_id_occurrences": 629,
+    "unique_known_listing_ids": 584,
+    "database_counts": {
+      "shops": 30,
+      "classified_shops": 30,
+      "products": 584,
+      "pinterest_variants": 584,
+      "facebook_variants": 584,
+      "draft_queue": 246,
+      "active_mappings": 32,
+      "pinterest_accounts": 5,
+      "pinterest_routed_queue": 584
+    },
+    "delta_vs_previous_attempt_46": {
+      "previous": {
+        "usable": 26,
+        "target": 96,
+        "deficit": 70
+      },
+      "current": {
+        "usable": 25,
+        "target": 96,
+        "deficit": 71
+      },
+      "route_change": "ChicDecorHK/P1 usable decreased from 3 to 2; cause not determined by the read-only plan."
+    }
+  },
+  "chtte": {
+    "p1": {
+      "account": "P1",
+      "handle": "icyndizhang",
+      "board_id": "801218658646993070",
+      "usable": 0,
+      "target": 3,
+      "category": "Chair Cushions & Seat Pads",
+      "known_listing_ids": [
+        "4325858718",
+        "4440783510",
+        "4440831933",
+        "4514553651",
+        "4535436683",
+        "4514589653",
+        "4535424416",
+        "4535407129",
+        "4577591162",
+        "4577556837",
+        "4535422573",
+        "4577582372",
+        "4577559034",
+        "4586894685",
+        "4616101190"
+      ]
+    },
+    "p3": {
+      "account": "P3",
+      "handle": "mydecorshop",
+      "board_id": "499618221101215211",
+      "board_name": "Kitchen & Dining",
+      "usable": 0,
+      "target": 3,
+      "category": "Chair Cushions & Seat Pads",
+      "known_listing_ids": [
+        "4325858718",
+        "4440783510",
+        "4440831933",
+        "4514553651",
+        "4535436683",
+        "4514589653",
+        "4535424416",
+        "4535407129",
+        "4577591162",
+        "4577556837",
+        "4535422573",
+        "4577582372",
+        "4577559034",
+        "4586894685",
+        "4616101190"
+      ]
+    },
+    "old_listing_id_excluded": "4325858718",
+    "p1_and_p3_new_listing_ids_must_differ": true
+  },
+  "discovery": {
+    "browser_tools_available": [
+      "mcp__Browser__list_tabs",
+      "mcp__Browser__get_tab_context"
+    ],
+    "list_tabs_result": "Browser access requires the originating browser context. Open ChatGPT in the browser with the connected extension and try again.",
+    "cdp_navigation_click_screenshot": "not available in this runtime; no corresponding Browser control tools are exposed.",
+    "etsy_requests_this_run": 0,
+    "candidates": 0,
+    "batch_created": false,
+    "ingestion": {
+      "status": "not_run",
+      "inserted": "not_run",
+      "retry_inserted": "not_run",
+      "queue_status": "not_run",
+      "snapshot_matches": "not_run"
+    }
+  },
+  "first_deficit_followup": {
+    "status": "completed",
+    "sha": "0562ad52c5f2dd152bc77e3e515ecc1cd005461d",
+    "recurring_replenishment_remains_enabled": true
+  },
+  "protected_state": {
+    "supabase_auto_publish_modified": false,
+    "github_cloud_stock_report_schedule_modified": false,
+    "existing_publish_schedule_modified": false,
+    "2026_10_23_1335_pin_review_modified": false,
+    "publication_history_reset": false,
+    "account_mappings_changed": false,
+    "local_heartbeat_touched": false,
+    "manual_publish_triggered": false,
+    "api_keys_requested": false
+  }
+}
