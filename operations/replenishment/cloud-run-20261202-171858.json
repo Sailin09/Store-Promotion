@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-02T17:20:36.083Z",
+  "repository": "Sailin09/Store-Promotion",
+  "main_head_before_write": "70b2ad4e681d58f630a386e495ec39d98af84897",
+  "main_tree_before_write": "c829752fdfe0a048b91011ebe025721bcb61caaf",
+  "source_files": {
+    "operations/replenishment/README.md": "64534c1ff5cd422132dd86c13e2793082226c3de",
+    "operations/cloud-operations.md": "18e337e3226eba437ad1f642967f5f070766caab",
+    "docs/shops.md": "c9d98b0a55345ea0ade894323642de4142911132",
+    "scripts/replenishment-plan.sql": "f2cdd7c4af1661683fe79da2f06617b438d29299",
+    "scripts/replenishment-batch.mjs": "83207573c2a92a7b2bcc979e0807ed55b6df14a6",
+    "scripts/ingest-replenishment.mjs": "1a3c7e9adc5b89ef5cb052f439a2e591e37ec9a2",
+    "operations/replenishment/verification-20261023-chtte-and-reserve.json": "6cf8df789efecefca188c2c8c7b14b04ce60e727",
+    "operations/replenishment/first-deficit-followup.json": "0562ad52c5f2dd152bc77e3e515ecc1cd005461d",
+    "operations/replenishment/cloud-capability-20261023.json": "3b65d418988cc29c6691369172c47f524f8105f6",
+    "operations/replenishment/batch-20261122-051903.json": "50367beaba42b6a449da31d2eb642d23aa2abaad",
+    ".github/workflows/verify-supabase.yml": "7f7ab3498aa641784b10bbafa53fa8e8635bbd78",
+    ".github/workflows/replenish-stock.yml": "0e18ee8b7270f7ac8a9c884b1311e069f03cf1dd",
+    ".github/workflows/capture-etsy-stock.yml": "b5bde8e7a121cb3500bd3ded2350723086f3ae71"
+  },
+  "verify": {
+    "workflow": "Verify Supabase Data",
+    "latest_completed": {
+      "run_id": 46797898554,
+      "attempt": 3,
+      "job_id": 143421145719,
+      "event": "workflow_dispatch",
+      "conclusion": "success",
+      "started_at": "2026-12-02T11:18:44Z",
+      "completed_at": "2026-12-02T11:19:02Z",
+      "plan_last_record_at": "2026-12-02T11:18:59.5442099Z",
+      "head_sha": "dbdf40938f0f30833f7081fcdc6bac593469050",
+      "workflow_file_sha_on_main": "7f7ab3498aa641784b10bbafa53fa8e8635bbd78",
+      "plan_sql_sha_on_main": "f2cdd7c4af1661683fe79da2f06617b438d29299"
+    },
+    "rerun_request": {
+      "accepted": true,
+      "requested_at": "2026-12-02T17:14:43Z",
+      "requested_job_id": 143421145719,
+      "current_run_status": "queued",
+      "current_run_conclusion": null,
+      "jobs_visible_in_latest_attempt": 0,
+      "new_logs_available": false
+    },
+    "latest_completed_plan": {
+      "rows": 32,
+      "target": 96,
+      "usable": 22,
+      "deficit": 74,
+      "by_usable": {
+        "0": 20,
+        "1": 4,
+        "2": 6,
+        "3": 2
+      },
+      "accounts": {
+        "P1": {
+          "handle": "icyndizhang",
+          "routes": 18,
+          "usable": 22,
+          "target": 54,
+          "deficit": 32
+        },
+        "P2": {
+          "handle": "sailing_981",
+          "routes": 6,
+          "usable": 0,
+          "target": 18,
+          "deficit": 18
+        },
+        "P3": {
+          "handle": "mydecorshop",
+          "routes": 3,
+          "usable": 0,
+          "target": 9,
+          "deficit": 9
+        },
+        "P4": {
+          "handle": "cindyzhang62",
+          "routes": 3,
+          "usable": 0,
+          "target": 9,
+          "deficit": 9
+        },
+        "P5": {
+          "handle": "ivy5205",
+          "routes": 2,
+          "usable": 0,
+          "target": 6,
+          "deficit": 6
+        }
+      },
+      "known_listing_id_occurrences": 629,
+      "unique_known_listing_ids": 584,
+      "duplicate_route_references": 45,
+      "database_counts": {
+        "shops": 30,
+        "classified_shops": 30,
+        "products": 584,
+        "pinterest_variants": 584,
+        "facebook_variants": 584,
+        "draft_queue": 246,
+        "active_mappings": 32,
+        "pinterest_accounts": 5,
+        "pinterest_routed_queue": 584
+      }
+    }
+  },
+  "chtte": {
+    "p1": {
+      "account": "P1",
+      "handle": "icyndizhang",
+      "board_id": "801218658646993070",
+      "usable": 0,
+      "target": 3,
+      "deficit": 3,
+      "category": "Chair Cushions & Seat Pads"
+    },
+    "p3": {
+      "account": "P3",
+      "handle": "mydecorshop",
+      "board_id": "499618221101215211",
+      "board_name": "Kitchen & Dining",
+      "usable": 0,
+      "target": 3,
+      "deficit": 3,
+      "category": "Chair Cushions & Seat Pads"
+    },
+    "old_listing_id_excluded": "4325858718",
+    "p1_and_p3_new_listing_ids_must_differ": true
+  },
+  "latest_batch": {
+    "path": "operations/replenishment/batch-20261122-051903.json",
+    "listing_ids": [
+      "1884132251",
+      "1883988142",
+      "4405714144",
+      "4314290016",
+      "4537650021"
+    ],
+    "all_listing_ids_present_in_latest_completed_plan_known_listing_ids": true,
+    "reusable_candidates": 0
+  },
+  "discovery": {
+    "browser_tools_available": [
+      "mcp__Browser__list_tabs",
+      "mcp__Browser__get_tab_context"
+    ],
+    "list_tabs_result": "Browser access requires the originating browser context.",
+    "cdp_navigation_click_screenshot": "not available in this runtime",
+    "work_browser_etsy_requests_this_run": 0,
+    "candidates": 0,
+    "batch_created": false,
+    "ingestion": {
+      "status": "not_run",
+      "inserted": "not_run",
+      "retry_inserted": "not_run",
+      "queue_status": "not_run",
+      "snapshot_matches": "not_run"
+    }
+  },
+  "latest_capture_probe": {
+    "run_id": 46792548120,
+    "job_id": 143158352255,
+    "conclusion": "failure",
+    "result": "HTTP 403",
+    "retry_not_before": "2026-12-03T02:07:25.525Z",
+    "retry_attempted": false
+  },
+  "latest_cloud_operations_failure": {
+    "run_id": 46876398417,
+    "job_id": 143443841137,
+    "conclusion": "failure",
+    "failed_step": "Verify cloud stock and publication evidence",
+    "failed_at": "2026-12-02T11:58:45.457Z",
+    "error": "Cloud report failed; inspect workflow steps. No credentials logged.",
+    "artifact_id": 15599563251,
+    "artifact_captured_at": "2026-12-02T11:58:44.317932Z",
+    "artifact_summary": {
+      "recovery_status": "idle",
+      "recovery_reason": "outside_publish_window",
+      "publisher_batch_status": "idle",
+      "published": 0,
+      "jobs": 1,
+      "coverage_status": "simulated",
+      "P1_actual_slots": 2,
+      "P1_scheduled_slots": 19,
+      "P2_actual_slots": 0,
+      "P3_actual_slots": 0,
+      "P4_actual_slots": 0,
+      "P5_actual_slots": 0
+    },
+    "root_cause": "not exposed in job logs; not modified or rerun"
+  },
+  "first_deficit_followup": {
+    "status": "completed",
+    "sha": "0562ad52c5f2dd152bc77e3e515ecc1cd005461d",
+    "recurring_replenishment_remains_enabled": true
+  },
+  "replenish_verified_stock": {
+    "triggered": false,
+    "reason": "No new visually verified batch was created."
+  },
+  "notification": {
+    "issue_comment_posted": true,
+    "issue_comment_id": 7353191326,
+    "reason": "New Cloud promotion operations failure occurrence; details and artifact recorded in Issue #2."
+  },
+  "protected_state": {
+    "supabase_auto_publish_modified": false,
+    "github_cloud_stock_report_schedule_modified": false,
+    "existing_publish_schedule_modified": false,
+    "2026_10_23_1335_pin_review_modified": false,
+    "publication_history_reset": false,
+    "account_mappings_changed": false,
+    "local_heartbeat_touched": false,
+    "manual_publish_triggered": false,
+    "api_keys_requested": false
+  }
+}
