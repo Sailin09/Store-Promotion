@@ -1,5 +1,4 @@
 // Manual evidence capture only. A reviewer must inspect the saved listing and image before ingest.
-const { captureApi, shopConnections, readApi } = require('./capture-etsy-api.cjs');
 const fs = require('node:fs');
 const path = require('node:path');
 const out = 'etsy-evidence';
@@ -48,14 +47,6 @@ async function main() {
   let refusedResource;
   let sourceRetryAt = 0;
   try {
-    if (process.env.ETSY_SHOP_CONNECTIONS) {
-      const connections = shopConnections(process.env.ETSY_SHOP_CONNECTIONS);
-      await captureApi(plan,known,connections,results, async (path, config) => {
-        sourceRequested = true;
-        return readApi(path,config);
-      });
-      return;
-    }
     const { chromium } = require('playwright-core');
     browser = await chromium.launch({channel:'chrome',headless:true});
     const page = await browser.newPage();
@@ -110,10 +101,9 @@ async function main() {
     }
     if (blocked) throw Error(blocked);
   } catch (e) {
-    const retry=new Date(Math.max(Date.now()+86400000,sourceRetryAt,Number.isFinite(e.retryAt)?e.retryAt:0)).toISOString();
-    const source=process.env.ETSY_SHOP_CONNECTIONS?'etsy_open_api':'etsy_web';
-    const reason = source === 'etsy_open_api' ? (/^(Etsy Open API HTTP \d{3}|invalid_etsy_shop_connections|invalid_api_listing_page|unexpected_api_response)$/.test(e.message) ? e.message : 'api_read_failed') : (blocked || e.message.split('\n')[0]);
-    results.push({status:sourceRequested?'stopped':'setup_failed',source,reason,...refusedResource,
+    const retry=new Date(Math.max(Date.now()+86400000,sourceRetryAt)).toISOString();
+    const reason = blocked || e.message.split('\n')[0];
+    results.push({status:sourceRequested?'stopped':'setup_failed',source:'etsy_web',reason,...refusedResource,
       ...(sourceRequested ? {retry_not_before:retry} : {})});
     process.exitCode=1;
   } finally {
