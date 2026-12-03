@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "run_started_at": "2026-12-03T05:12:34Z",
+  "checked_at": "2026-12-03T05:14:14Z",
+  "repository": "Sailin09/Store-Promotion",
+  "main_head_before_write": "643b356b1259c9820858d00c9edc11ae86bb2705",
+  "main_tree_before_write": "a8a7ab3d9d7165e5e5fcd2f40cf04f6de559bf92",
+  "source_files": {
+    "operations/replenishment/README.md": "d686e680f287407992febea97af1f17b4a8bf684",
+    "operations/cloud-operations.md": "18e337e3226eba437ad1f642967f5f070766caab",
+    "docs/shops.md": "c9d98b0a55345ea0ade894323642de4142911132",
+    "scripts/replenishment-plan.sql": "f2cdd7c4af1661683fe79da2f06617b438d29299",
+    "scripts/replenishment-batch.mjs": "83207573c2a92a7b2bcc979e0807ed55b6df14a6",
+    "scripts/ingest-replenishment.mjs": "1a3c7e9adc5b89ef5cb052f439a2e591e37ec9a2",
+    "operations/replenishment/verification-20261023-chtte-and-reserve.json": "6cf8df789efecefca188c2c8c7b14b04ce60e727",
+    "operations/replenishment/first-deficit-followup.json": "0562ad52c5f2dd152bc77e3e515ecc1cd005461d",
+    "operations/replenishment/batch-20261122-051903.json": "50367beaba42b6a449da31d2eb642d23aa2abaad",
+    ".github/workflows/verify-supabase.yml": "7f7ab3498aa641784b10bbafa53fa8e8635bbd78",
+    ".github/workflows/replenish-stock.yml": "0e18ee8b7270f7ac8a9c884b1311e069f03cf1dd",
+    ".github/workflows/capture-etsy-stock.yml": "b5bde8e7a121cb3500bd3ded2350723086f3ae71"
+  },
+  "verify": {
+    "workflow": "Verify Supabase Data",
+    "run_id": 46797898554,
+    "attempt": 5,
+    "job_id": 144029182414,
+    "event": "workflow_dispatch (job rerun)",
+    "conclusion": "success",
+    "started_at": "2026-12-03T05:13:58.125Z",
+    "completed_at": "2026-12-03T05:14:14.166Z",
+    "head_sha": "dbdf40938f5d5e6f2da3464fb373539b349000b0",
+    "main_head_at_check": "643b356b1259c9820858d00c9edc11ae86bb2705",
+    "workflow_file_sha_on_main": "7f7ab3498aa641784b10bbafa53fa8e8635bbd78",
+    "plan_sql_sha_on_main": "f2cdd7c4af1661683fe79da2f06617b438d29299",
+    "plan_last_record_at": "2026-12-03T05:14:13.8613114Z",
+    "plan_rows": 32,
+    "target_per_active_route": 3,
+    "totals": {
+      "usable": 19,
+      "target": 96,
+      "deficit": 77
+    },
+    "previous_completed_plan": {
+      "run_id": 46797898554,
+      "attempt": 4,
+      "job_id": 143946382250,
+      "plan_last_record_at": "2026-12-02T17:21:07.3380841Z",
+      "usable": 21,
+      "target": 96,
+      "deficit": 75
+    },
+    "delta_from_previous": {
+      "usable": -2,
+      "deficit": 2,
+      "cause": "not provided by read-only replenishment_plan"
+    },
+    "by_usable": {
+      "0": 21,
+      "1": 4,
+      "2": 6,
+      "3": 1
+    },
+    "accounts": {
+      "P1": {
+        "handle": "icyndizhang",
+        "routes": 18,
+        "usable": 19,
+        "target": 54,
+        "deficit": 35
+      },
+      "P2": {
+        "handle": "sailing_981",
+        "routes": 6,
+        "usable": 0,
+        "target": 18,
+        "deficit": 18
+      },
+      "P3": {
+        "handle": "mydecorshop",
+        "routes": 3,
+        "usable": 0,
+        "target": 9,
+        "deficit": 9
+      },
+      "P4": {
+        "handle": "cindyzhang62",
+        "routes": 3,
+        "usable": 0,
+        "target": 9,
+        "deficit": 9
+      },
+      "P5": {
+        "handle": "ivy5205",
+        "routes": 2,
+        "usable": 0,
+        "target": 6,
+        "deficit": 6
+      }
+    },
+    "zero_stock_routes": [
+      [
+        "Adamideal",
+        "P2"
+      ],
+      [
+        "CellaHo",
+        "P3"
+      ],
+      [
+        "ChicDecorHK",
+        "P4"
+      ],
+      [
+        "Chtte",
+        "P1"
+      ],
+      [
+        "Chtte",
+        "P3"
+      ],
+      [
+        "HibiChStudio",
+        "P2"
+      ],
+      [
+        "KoltCraftStudio",
+        "P2"
+      ],
+      [
+        "LambertHouse",
+        "P2"
+      ],
+      [
+        "LoomGoStudio",
+        "P3"
+      ],
+      [
+        "MiawoodStudio",
+        "P2"
+      ],
+      [
+        "MiraKiuStudio",
+        "P1"
+      ],
+      [
+        "NinaJiaStudio",
+        "P5"
+      ],
+      [
+        "NngGoods",
+        "P5"
+      ],
+      [
+        "Parkermo",
+        "P1"
+      ],
+      [
+        "PearlsTreasuresArt",
+        "P4"
+      ],
+      [
+        "QuGifts",
+        "P4"
+      ],
+      [
+        "ShirieHomeShow",
+        "P1"
+      ],
+      [
+        "SobiaStudio",
+        "P1"
+      ],
+      [
+        "StellaGoodsGifts",
+        "P1"
+      ],
+      [
+        "TunaMunStudio",
+        "P1"
+      ],
+      [
+        "WoodHomeLiang",
+        "P2"
+      ]
+    ],
+    "low_stock_routes": [
+      [
+        "AmyHomeCrafts",
+        "P1",
+        1
+      ],
+      [
+        "GavinHome",
+        "P1",
+        1
+      ],
+      [
+        "HeyDream",
+        "P1",
+        1
+      ],
+      [
+        "KorusStore",
+        "P1",
+        1
+      ],
+      [
+        "beou",
+        "P1",
+        2
+      ],
+      [
+        "ChicDecorHK",
+        "P1",
+        2
+      ],
+      [
+        "CustomCurtainsStudio",
+        "P1",
+        2
+      ],
+      [
+        "DanyHomeDesign",
+        "P1",
+        2
+      ],
+      [
+        "FrenchStyleDecor",
+        "P1",
+        2
+      ],
+      [
+        "NiceCraftStudioHK",
+        "P1",
+        2
+      ]
+    ],
+    "known_listing_id_occurrences": 629,
+    "unique_known_listing_ids": 584,
+    "database_counts": {
+      "shops": 30,
+      "classified_shops": 30,
+      "products": 584,
+      "pinterest_variants": 584,
+      "facebook_variants": 584,
+      "draft_queue": 246,
+      "active_mappings": 32,
+      "pinterest_accounts": 5,
+      "pinterest_routed_queue": 584
+    },
+    "read_only_checks": {
+      "pinterest_queue_inspection": "success",
+      "scheduler_inspection": "success",
+      "scheduler_name": "store-promotion-pinterest",
+      "scheduler_active": true,
+      "scheduler_expression": "*/5 * * * *"
+    }
+  },
+  "chttе": {
+    "p1": {
+      "account": "P1",
+      "handle": "icyndizhang",
+      "board_id": "801218658646993070",
+      "usable": 0,
+      "target": 3,
+      "deficit": 3,
+      "category": "Chair Cushions & Seat Pads"
+    },
+    "p3": {
+      "account": "P3",
+      "handle": "mydecorshop",
+      "board_id": "499618221101215211",
+      "board_name": "Kitchen & Dining",
+      "usable": 0,
+      "target": 3,
+      "deficit": 3,
+      "category": "Chair Cushions & Seat Pads"
+    },
+    "old_listing_id_excluded": "4325858718",
+    "p1_and_p3_new_listing_ids_must_differ": true
+  },
+  "latest_batch": {
+    "path": "operations/replenishment/batch-20261122-051903.json",
+    "listing_ids": [
+      "1884132251",
+      "1883988142",
+      "4405714144",
+      "4314290016",
+      "4537650021"
+    ],
+    "all_listing_ids_present_in_latest_plan_known_listing_ids": true,
+    "reusable_candidates": 0
+  },
+  "discovery": {
+    "required_mode": "remote Work browser CDP",
+    "browser_tools_available": [
+      "mcp__Browser__list_tabs",
+      "mcp__Browser__get_tab_context"
+    ],
+    "list_tabs_result": "Browser access requires the originating browser context.",
+    "cdp_navigation_click_screenshot": "not available in this runtime",
+    "work_browser_etsy_requests_this_run": 0,
+    "candidates": 0,
+    "batch_created": false,
+    "reason": "No remote CDP browser context. In addition, latest public Etsy capture cooldown is still active; no Etsy request made.",
+    "ingestion": {
+      "status": "not_run",
+      "inserted": "not_run",
+      "retry_inserted": "not_run",
+      "queue_status": "not_run",
+      "snapshot_matches": "not_run"
+    }
+  },
+  "latest_capture_probe": {
+    "run_id": 47019691809,
+    "result": "HTTP 403 during first registered storefront discovery attempt; no listing detail navigation",
+    "retry_not_before": "2026-12-04T02:26:42.656Z",
+    "retry_attempted": false
+  },
+  "first_deficit_followup": {
+    "status": "completed",
+    "sha": "0562ad52c5f2dd152bc77e3e515ecc1cd005461d",
+    "recurring_replenishment_remains_enabled": true
+  },
+  "replenish_verified_stock": {
+    "triggered": false,
+    "reason": "No new visually verified batch was created."
+  },
+  "notification": {
+    "issue_comment_posted": false,
+    "reason": "No candidate or ingestion result; deficit delta recorded in this audit."
+  },
+  "protected_state": {
+    "supabase_auto_publish_modified": false,
+    "github_cloud_stock_report_schedule_modified": false,
+    "existing_publish_schedule_modified": false,
+    "publication_history_reset": false,
+    "account_mappings_changed": false,
+    "local_heartbeat_touched": false,
+    "manual_publish_triggered": false,
+    "api_keys_requested": false
+  }
+}
