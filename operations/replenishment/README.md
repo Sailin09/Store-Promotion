@@ -12,3 +12,13 @@ Push batches to main using GitHub connector commits with an expected head lease.
 
 Every run must verify actual insertion counts and queue snapshot matches, record unresolved deficits, and report failures. When no action is needed, stay quiet. Do not modify the separate one-time publication verification automation.
 
+
+## Approved Etsy shop connections
+
+The capture workflow can discover candidates through Etsy Open API v3 for a shop covered by an approved Etsy app. Configure the repository Actions secret `ETSY_SHOP_CONNECTIONS` with an object keyed by the exact registered shop name. Start with one shop. Use its verified numeric Etsy shop ID and an approved keystring/shared secret valid for that shop and use case. Never put the values in a commit, Issue, log, or chat.
+
+```json
+{"ExactRegisteredShop":{"shop_id":"NUMERIC_SHOP_ID","keystring":"KEYSTRING","shared_secret":"SHARED_SECRET"}}
+```
+
+The workflow selects the configured connector before any source requests. The source cooldown applies to both methods. The API reads the registered shop, its active listings, and individual listing details with original image metadata. It records candidates for review only. Check listing facts, current purchase options, exact seller, original image and Board before preparing a batch under the existing requirements. One authorized shop connection covers only that shop. When no connection is configured, the existing low-frequency public-page check remains available after cooldown. The evidence records whether an Etsy refusal occurred on a navigation or an auxiliary resource when known. A setup failure before the first source request does not start an Etsy cooldown.

@@ -25,8 +25,18 @@ jobs:
           if [ -n "$previous" ]; then
             gh run download "$previous" --name etsy-evidence --dir "$RUNNER_TEMP/prior"
           fi
-      - run: npm install --prefix "$RUNNER_TEMP/browser" --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
-      - run: NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/capture-etsy-stock.cjs
+      - run: node --test scripts/capture-etsy-api.test.cjs
+      - name: Choose configured source
+        id: source
+        env:
+          ETSY_SHOP_CONNECTIONS: ${{ secrets.ETSY_SHOP_CONNECTIONS }}
+        run: |
+          if [ -n "$ETSY_SHOP_CONNECTIONS" ]; then echo "mode=api" >> "$GITHUB_OUTPUT"; else echo "mode=web" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.source.outputs.mode == 'web'
+        run: npm install --prefix "$RUNNER_TEMP/browser" --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+      - env:
+          ETSY_SHOP_CONNECTIONS: ${{ secrets.ETSY_SHOP_CONNECTIONS }}
+        run: NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/capture-etsy-stock.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
