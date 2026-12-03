@@ -2,7 +2,37 @@ import {spawnSync} from 'node:child_process';
 import {readFileSync,writeFileSync,appendFileSync,mkdirSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 
+function sevenItemDeficit(route) {
+ return Math.max(0, 7 - route.usable);
+}
+
+// Keep the downloadable evidence complete; GitHub issue bodies and comments are size-limited.
+export function fitGithubReport(body, run, limit=64000) {
+ if (body.length <= limit) return body;
+ const notice = `较早的 Pin 明细见[本次运行的完整报告](${run})。\n`;
+ const lines = body.split('\n');
+ const reduced = lines.filter(line => !line.startsWith('- [Pin '));
+ let length = reduced.join('\n').length + notice.length;
+ if (length > limit) return notice + '完整的账号、库存和调度明细已保存到运行产物。';
+ // Retain recent Pin rows in every account section while keeping room for metadata.
+ const recent = new Set();
+ for (let i = 0; i < lines.length; i++) {
+  if (!lines[i].startsWith('- [Pin ')) continue;
+  let end = i;
+  while (end + 1 < lines.length && lines[end + 1].startsWith('- [Pin ')) end++;
+  for (let j = end; j >= Math.max(i, end - 6); j--) {
+   if (length + lines[j].length + 1 <= limit) {
+    recent.add(j);
+    length += lines[j].length + 1;
+   }
+  }
+  i = end;
+ }
+ return notice + lines.filter((line, i) => !line.startsWith('- [Pin ') || recent.has(i)).join('\n');
+}
+
 export function renderReport(report, stock, recovery=[], coverage=null) {
+ stock=stock.map(route=>({...route,deficit:sevenItemDeficit(route)}));
  const lines=['# Pinterest 云端运行报告',`核验时间：${report.captured_at}`,`发布基线：${report.baseline_at}，累计 ${report.baseline_total} 条。`,''];
  for(const a of report.accounts) {
   lines.push(`## ${a.account} · ${a.handle}`,`实际新增 ${a.pins.length} 条；累计 ${a.total} 条；待发布 ${a.ready} 条。`);
@@ -88,12 +118,12 @@ async function main() {
  const all=await fetch(base+'?state=all&per_page=100',{headers});
  if(!all.ok)throw new Error('Cannot read cloud report issue');
  const issue=(await all.json()).find(x=>x.title===title&&!x.pull_request);
- const deficit=stock.reduce((n,x)=>n+x.deficit,0);
+ const deficit=stock.reduce((n,x)=>n+sevenItemDeficit(x),0);
  const marker=`<!-- stock-deficit:${deficit} -->`;
- body+='\n'+marker+'\n';
+ body=fitGithubReport(body,run)+'\n'+marker+'\n';
  const response=await fetch(issue?`${base}/${issue.number}`:base,{method:issue?'PATCH':'POST',headers,body:JSON.stringify({title,body,state:'open'})});
  if(!response.ok)throw new Error('Cannot save cloud report issue');
- const saved=await response.json();console.log(JSON.stringify({report_url:saved.html_url,mode:process.env.REPORT_MODE,deficit:stock.reduce((n,x)=>n+x.deficit,0)}));
+ const saved=await response.json();console.log(JSON.stringify({report_url:saved.html_url,mode:process.env.REPORT_MODE,deficit:stock.reduce((n,x)=>n+sevenItemDeficit(x),0)}));
  if(issue && !evening && deficit>0 && !issue.body?.includes(marker)) {
   const notification=await fetch(`${base}/${saved.number}/comments`,{method:'POST',headers,body:JSON.stringify({body:`库存缺口变为 ${deficit} 条，需要补充已核验素材。\n\n${body}`})});
   if(!notification.ok)throw new Error('Cannot notify stock deficit');
