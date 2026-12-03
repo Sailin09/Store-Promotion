@@ -46,12 +46,19 @@ async function main() {
   let blocked;
   let refusedResource;
   let sourceRetryAt = 0;
+  let progress = {stage:'browser_setup'};
   try {
     const { chromium } = require('playwright-core');
     browser = await chromium.launch({channel:'chrome',headless:true});
     const page = await browser.newPage();
     page.on('response',r=>{
       const host = new URL(r.url()).hostname;
+      const request = r.request();
+      let mainDocument = false;
+      if (request.isNavigationRequest()) {
+        try { mainDocument = request.frame() === page.mainFrame(); } catch { mainDocument = null; }
+      }
+      if (mainDocument) progress.main_document_status = r.status();
       if ((host === 'etsy.com' || host.endsWith('.etsy.com')) && [403,429].includes(r.status())) {
         const retryAfter=r.headers()['retry-after'];
         if (retryAfter) {
@@ -60,16 +67,26 @@ async function main() {
         }
         if (blocked) return;
         blocked='HTTP '+r.status();
-        refusedResource={host,resource_type:r.request().resourceType(),navigation:r.request().isNavigationRequest()};
+        refusedResource={...progress,host,http_status:r.status(),resource_type:request.resourceType(),
+          navigation:request.isNavigationRequest(),main_document:mainDocument,refused_at:new Date().toISOString()};
       }
     });
     await page.route('**/*',route=>blocked ? route.abort() : route.continue());
     async function visit(url, listing=false) {
       if (blocked) throw Error(blocked);
+      progress.stage = listing ? 'listing_navigation' : 'storefront_navigation';
+      delete progress.main_document_status;
       sourceRequested = true;
       const response = await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});
+      if (response) progress.main_document_status = response.status();
+      if (blocked) throw Error(blocked);
+      progress.stage = listing ? 'listing_content' : 'storefront_content';
       const body = await page.locator('body').innerText({timeout:10000});
-      if (blocked || /verify you are human|captcha|access denied|enable javascript and disable any ad blocker|security challenge/i.test(body)) throw Error(blocked||'access_or_challenge');
+      if (blocked) throw Error(blocked);
+      if (/verify you are human|captcha|access denied|enable javascript and disable any ad blocker|security challenge/i.test(body)) {
+        progress.challenge_detected = true;
+        throw Error('access_or_challenge');
+      }
       if (listing && [404,410].includes(response?.status())) return null;
       if (!response?.ok()) throw Error('document_http_'+(response?.status()??'unavailable'));
       return body;
@@ -77,13 +94,17 @@ async function main() {
     for (const shop of ['ChicDecorHK','NngGoods','PearlsTreasuresArt','NinaJiaStudio','QuGifts']) {
       const route = plan.find(r=>r.shop===shop && ['P4','P5'].includes(r.account));
       if (!route || route.usable>=7) continue;
+      progress = {shop,account:route.account,stage:'storefront_navigation'};
       await visit('https://www.etsy.com/shop/'+shop);
+      progress.stage = 'storefront_listing_links';
       const links=await page.locator('a[href*="/listing/"]').evaluateAll(nodes=>nodes.map(n=>n.href));
       const candidate=links.map(x=>new URL(x)).find(x=>x.hostname==='www.etsy.com' && /^\/listing\/\d+\//.test(x.pathname) && !known.has(x.pathname.split('/')[2]));
       if (!candidate) {results.push({shop,status:'no_candidate'});continue;}
+      progress.stage = 'before_listing_navigation';
       await delay(12000);
       const url=candidate.origin+candidate.pathname;
       const id=candidate.pathname.split('/')[2];
+      progress.listing_id = id;
       const body=await visit(url,true);
       if (body===null) {
         results.push({shop,id,url,status:'listing_unavailable',observed_at:new Date().toISOString()});
@@ -91,8 +112,11 @@ async function main() {
         await delay(12000);
         continue;
       }
+      progress.stage = 'listing_original_image';
       const image=await page.locator('meta[property="og:image"]').first().getAttribute('content',{timeout:5000});
+      progress.stage = 'listing_screenshot';
       await page.screenshot({path:path.join(out,id+'.png')});
+      progress.stage = 'save_evidence';
       fs.writeFileSync(path.join(out,id+'.txt'),body);
       if (blocked) throw Error(blocked);
       results.push({shop,id,url,final_url:page.url(),image,observed_at:new Date().toISOString(),status:'awaiting_visual_and_seller_review'});
@@ -104,7 +128,7 @@ async function main() {
     const retry=new Date(Math.max(Date.now()+86400000,sourceRetryAt)).toISOString();
     const reason = blocked || e.message.split('\n')[0];
     results.push({status:sourceRequested?'stopped':'setup_failed',source:'etsy_web',reason,...refusedResource,
-      ...(sourceRequested ? {retry_not_before:retry} : {})});
+      ...(!refusedResource ? progress : {}), ...(sourceRequested ? {retry_not_before:retry} : {})});
     process.exitCode=1;
   } finally {
     for (const row of results) if (row.id && row.observed_at) row.run_id = process.env.GITHUB_RUN_ID;
