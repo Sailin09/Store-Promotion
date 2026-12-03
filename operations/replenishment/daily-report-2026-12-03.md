@@ -31,7 +31,7 @@
 | P4 | cindyzhang62 | 0 条已观察 | 09:01:26Z 快照未见区间新增；之后未确认 |
 | P5 | ivy5205 | 0 条已观察 | 09:01:26Z 快照未见区间新增；之后未确认 |
 
-**区间可核实新增 Pin：0 条；全区间最终数量未确认。** 截至 09:01:26Z 的发布快照中，没有一条 published_at 落在本日报区间内。该快照中出现的 Pin [801218590010130336](https://www.pinterest.com/pin/801218590010130336/) 属于 TunaMunStudio，Etsy 商品 ID 461?（快照仅给出 Pin 链接，未取得对应 Etsy listing ID 与完整 published_at 行）；另有 Issue #2 评论 [7332507668](https://github.com/Sailin09/Store-Promotion/issues/2#issuecomment-7332507668) 明确记录其北京时间 12 月 2 日 08:05:03 发布，换算 UTC 为 2026-12-02T00:05:03Z，**早于本区间 02:00Z 起点，不计入本日报**。
+**区间可核实新增 Pin：0 条；全区间最终数量未确认。** 截至 09:01:26Z 的发布快照中，没有一条 published_at 落在本日报区间内。该快照中出现的 Pin [801218590010130336](https://www.pinterest.com/pin/801218590010130336/) 属于 TunaMunStudio，Etsy 商品 listing_id 未能从该条评论独立核实；另有 Issue #2 评论 [7332507668](https://github.com/Sailin09/Store-Promotion/issues/2#issuecomment-7332507668) 明确记录其北京时间 12 月 2 日 08:05:03 发布，换算 UTC 为 2026-12-02T00:05:03Z，**早于本区间 02:00Z 起点，不计入本日报**。
 
 ### 未发布、失败与待处理
 
