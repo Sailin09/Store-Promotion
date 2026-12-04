@@ -1,6 +1,7 @@
 // Manual evidence capture only. A reviewer must inspect the saved listing and image before ingest.
 const fs = require('node:fs');
 const path = require('node:path');
+const {noteVisit, visitHistory, orderedRoutes} = require('./etsy-storefront-order.cjs');
 const out = 'etsy-evidence';
 const base = 'operations/replenishment';
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -40,6 +41,7 @@ async function main() {
       seen.set(String(item.id), {id:String(item.id), observed_at:item.observed_at, run_id:item.run_id});
     }
   }
+  const history = visitHistory(prior);
   const results = [];
   let sourceRequested = false;
   let browser;
@@ -76,6 +78,7 @@ async function main() {
       if (blocked) throw Error(blocked);
       progress.stage = listing ? 'listing_navigation' : 'storefront_navigation';
       delete progress.main_document_status;
+      if (!listing) noteVisit(history, progress.shop);
       sourceRequested = true;
       const response = await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});
       if (response) progress.main_document_status = response.status();
@@ -91,9 +94,9 @@ async function main() {
       if (!response?.ok()) throw Error('document_http_'+(response?.status()??'unavailable'));
       return body;
     }
-    for (const shop of ['ChicDecorHK','NngGoods','PearlsTreasuresArt','NinaJiaStudio','QuGifts']) {
-      const route = plan.find(r=>r.shop===shop && ['P4','P5'].includes(r.account));
-      if (!route || route.usable>=7) continue;
+    for (const route of orderedRoutes(plan, history)) {
+      if (blocked) throw Error(blocked);
+      const {shop} = route;
       progress = {shop,account:route.account,stage:'storefront_navigation'};
       await visit('https://www.etsy.com/shop/'+shop);
       progress.stage = 'storefront_listing_links';
@@ -132,6 +135,7 @@ async function main() {
     process.exitCode=1;
   } finally {
     for (const row of results) if (row.id && row.observed_at) row.run_id = process.env.GITHUB_RUN_ID;
+    if (history.length) results.push({status:'storefront_visits',shops:history});
     if (seen.size) results.push({status:'recent_observations',listings:[...seen.values()]});
     console.log(JSON.stringify(results.map(({description,materials,listings,...summary})=>summary)));
     fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(results,null,2));
