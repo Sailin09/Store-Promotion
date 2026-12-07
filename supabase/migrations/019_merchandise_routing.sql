@@ -58,5 +58,5 @@ begin
 end $$;
 create trigger check_pinterest_merchandise_account
 before insert or update of product_id,shop_id,social_account_id,platform,status on public.publish_queue
-for each row when (new.platform='pinterest' and new.status in ('draft','ready','scheduled'))
+for each row when (new.platform='pinterest' and new.social_account_id is not null and new.status in ('draft','ready','scheduled'))
 execute function public.check_pinterest_merchandise_account();
