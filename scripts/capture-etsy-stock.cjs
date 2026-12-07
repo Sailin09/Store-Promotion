@@ -4,6 +4,17 @@ const path = require('node:path');
 const {noteVisit, visitHistory, orderedRoutes} = require('./etsy-storefront-order.cjs');
 const out = 'etsy-evidence';
 const base = 'operations/replenishment';
+// The manifest contains discovery leads only. Reviewers verify the live seller and original image.
+function listingId(raw) {
+  if (typeof raw !== 'string') return null;
+  try {
+    const url = new URL(raw);
+    if (url.origin !== 'https://www.etsy.com' || url.username || url.password || url.search || url.hash) return null;
+    return url.pathname.match(/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?listing\/([1-9]\d*)(?:\/[a-z0-9-]*)?\/?$/)?.[1] || null;
+  } catch {
+    return null;
+  }
+}
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 async function main() {
   fs.mkdirSync(out,{recursive:true});
@@ -43,6 +54,19 @@ async function main() {
   }
   const history = visitHistory(prior);
   const results = [];
+  const leads = JSON.parse(fs.readFileSync(path.join(base,'listing-leads.json')));
+  if (!Array.isArray(leads) || !leads.every(lead => lead && typeof lead.id === 'string' &&
+      listingId(lead.url) === lead.id && typeof lead.shop === 'string' && ['P4','P5'].includes(lead.account))) {
+    throw Error('invalid_listing_leads');
+  }
+  if (new Set(leads.map(lead => lead.id)).size !== leads.length) throw Error('duplicate_listing_lead');
+  const routes = orderedRoutes(plan, history);
+  const work = [];
+  for (const {shop,account} of routes) {
+    const lead = leads.find(item => item.shop === shop && item.account === account && !known.has(item.id));
+    if (lead) work.push(lead);
+    else results.push({shop,account,status:'no_new_listing_lead'});
+  }
   let sourceRequested = false;
   let browser;
   let blocked;
@@ -50,6 +74,7 @@ async function main() {
   let sourceRetryAt = 0;
   let progress = {stage:'browser_setup'};
   try {
+    if (!work.length) return;
     const { chromium } = require('playwright-core');
     browser = await chromium.launch({channel:'chrome',headless:true});
     const page = await browser.newPage();
@@ -74,43 +99,38 @@ async function main() {
       }
     });
     await page.route('**/*',route=>blocked ? route.abort() : route.continue());
-    async function visit(url, listing=false) {
+    async function visit(url) {
       if (blocked) throw Error(blocked);
-      progress.stage = listing ? 'listing_navigation' : 'storefront_navigation';
+      progress.stage = 'listing_navigation';
       delete progress.main_document_status;
-      if (!listing) noteVisit(history, progress.shop);
+      noteVisit(history, progress.shop);
       sourceRequested = true;
       const response = await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});
       if (response) progress.main_document_status = response.status();
       if (blocked) throw Error(blocked);
-      progress.stage = listing ? 'listing_content' : 'storefront_content';
+      progress.stage = 'listing_content';
       const body = await page.locator('body').innerText({timeout:10000});
       if (blocked) throw Error(blocked);
       if (/verify you are human|captcha|access denied|enable javascript and disable any ad blocker|security challenge/i.test(body)) {
         progress.challenge_detected = true;
         throw Error('access_or_challenge');
       }
-      if (listing && [404,410].includes(response?.status())) return null;
+      if ([404,410].includes(response?.status())) return null;
       if (!response?.ok()) throw Error('document_http_'+(response?.status()??'unavailable'));
       return body;
     }
-    for (const route of orderedRoutes(plan, history)) {
+    for (const {shop,account,id,url} of work) {
       if (blocked) throw Error(blocked);
-      const {shop} = route;
-      progress = {shop,account:route.account,stage:'storefront_navigation'};
-      await visit('https://www.etsy.com/shop/'+shop);
-      progress.stage = 'storefront_listing_links';
-      const links=await page.locator('a[href*="/listing/"]').evaluateAll(nodes=>nodes.map(n=>n.href));
-      const candidate=links.map(x=>new URL(x)).find(x=>x.hostname==='www.etsy.com' && /^\/listing\/\d+\//.test(x.pathname) && !known.has(x.pathname.split('/')[2]));
-      if (!candidate) {results.push({shop,status:'no_candidate'});continue;}
-      progress.stage = 'before_listing_navigation';
-      await delay(12000);
-      const url=candidate.origin+candidate.pathname;
-      const id=candidate.pathname.split('/')[2];
-      progress.listing_id = id;
-      const body=await visit(url,true);
+      progress = {shop,account,listing_id:id,stage:'listing_navigation'};
+      const body=await visit(url);
       if (body===null) {
         results.push({shop,id,url,status:'listing_unavailable',observed_at:new Date().toISOString()});
+        known.add(id);
+        await delay(12000);
+        continue;
+      }
+      if (listingId(page.url().split(/[?#]/)[0]) !== id) {
+        results.push({shop,account,id,url,status:'listing_identity_mismatch',observed_at:new Date().toISOString()});
         known.add(id);
         await delay(12000);
         continue;
