@@ -19,7 +19,7 @@ with targets as (
   union select id,'P2' from public.shops where shop_name='NinaJiaStudio'
 )
 insert into public.shop_social_accounts (shop_id,social_account_id,platform,active)
-select distinct t.shop_id,a.id,'pinterest',true from targets t
+select distinct t.shop_id,a.id,'pinterest'::public.platform_type,true from targets t
 join public.social_accounts a on a.platform='pinterest' and a.account_name=t.account
 on conflict (shop_id,social_account_id,platform) do update set active=true;
 
