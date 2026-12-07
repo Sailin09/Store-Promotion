@@ -40,8 +40,8 @@ jobs:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
         run: |
           test -n "$SUPABASE_ACCESS_TOKEN"
-          supabase functions deploy pinterest-publisher --project-ref czexstqnkogfvqyjvatr
-          supabase functions deploy pinterest-trial-demo --project-ref czexstqnkogfvqyjvatr
+          supabase functions deploy pinterest-publisher --project-ref czexstqnkogfvqyjvatr --yes
+          supabase functions deploy pinterest-trial-demo --project-ref czexstqnkogfvqyjvatr --yes
       - name: Install reliable database scheduler
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
