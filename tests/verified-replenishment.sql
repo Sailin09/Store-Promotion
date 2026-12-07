@@ -45,4 +45,31 @@ begin
  if has_function_privilege('anon','public.replenish_verified_products(jsonb,text)','EXECUTE')
  or has_function_privilege('service_role','public.replenish_verified_products(jsonb,text)','EXECUTE') then raise exception 'Administrative ingestion exposed'; end if;
 end $$;
+do $$
+declare q public.publish_queue%rowtype; wrong_account uuid;
+begin
+  if public.pinterest_merchandise_account('Chtte','Chair Pads','chair_pad','Dining chair cushion') is distinct from 'P1'
+     or public.pinterest_merchandise_account('NinaJiaStudio','Bags','makeup_bag','Travel kit') is distinct from 'P2'
+     or public.pinterest_merchandise_account('Another Shop','Textile Bags',null,'Small storage pouch') is distinct from 'P2'
+     or public.pinterest_merchandise_account('Another Shop','Cosmetic Bags',null,'Floral zip case') is distinct from 'P2'
+     or public.pinterest_merchandise_account('NinaJiaStudio','Shoulder Bags',null,'Floral shoulder bag') is not null
+     or public.pinterest_merchandise_account('NngGoods','Hardware',null,'Cabinet knob') is not null
+  then raise exception 'Incorrect merchandise classification'; end if;
+
+  foreach wrong_account in array array[
+    (select id from public.social_accounts where platform='pinterest' and account_name='P3'),
+    (select id from public.social_accounts where platform='pinterest' and account_name='P5')
+  ] loop
+    select pq.* into strict q from public.publish_queue pq join public.products p on p.id=pq.product_id
+    where pq.platform='pinterest' and p.etsy_listing_id=case when
+      (select account_name from public.social_accounts where id=wrong_account)='P3'
+      then '4440783510' else '4486251915' end limit 1;
+    begin
+      update public.publish_queue set social_account_id=wrong_account,status='draft' where id=q.id;
+      raise exception 'Wrong account accepted';
+    exception when raise_exception then
+      if sqlerrm not like 'Pinterest merchandise requires account %' then raise; end if;
+    end;
+  end loop;
+end $$;
 rollback;
