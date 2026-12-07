@@ -1,3 +1,4 @@
+import { matchesListing, opsDigest, opsMedia } from './ops-media.mjs';
 import { encrypt, equal } from '../pinterest-oauth/core.mjs';
 const API = 'https://api.pinterest.com/v5';
 const requiredScopes = ['user_accounts:read','boards:read','pins:read','pins:write'];
@@ -13,9 +14,8 @@ export async function decrypt(value, secret, account) {
 }
 export function payload(snapshot, board) {
   const link = new URL(snapshot.link), image = new URL(snapshot.image_url);
-  if (link.protocol !== 'https:' || link.hostname !== 'www.etsy.com' || link.username || link.password || link.port || link.hash ||
-      !link.pathname.startsWith('/listing/'+snapshot.listing_id+'/') || !/^\d+$/.test(snapshot.listing_id)) throw new Error('listing_link');
-  if (image.protocol !== 'https:' || image.hostname !== 'i.etsystatic.com' || image.username || image.password || image.port || image.hash || !/\.(jpg|jpeg|png|webp)$/i.test(image.pathname)) throw new Error('image_source');
+  if (!matchesListing(snapshot.link, snapshot.listing_id)) throw new Error('listing_link');
+  if (!opsDigest(snapshot.image_url) && (image.protocol !== 'https:' || image.hostname !== 'i.etsystatic.com' || image.username || image.password || image.port || image.hash || !/\.(jpg|jpeg|png|webp)$/i.test(image.pathname))) throw new Error('image_source');
   if (!/^\d+$/.test(board) || typeof snapshot.handle !== 'string' || !snapshot.handle ||
       typeof snapshot.title !== 'string' || !snapshot.title.trim() || snapshot.title.length>100 ||
       typeof snapshot.description !== 'string' || !snapshot.description.trim() || snapshot.description.length>800) throw new Error('creative_invalid');
@@ -112,7 +112,7 @@ export function makePublisher(env, fetcher=fetch, mode='production') {
             const pins=await get('/boards/'+board.id+'/pins?page_size=100'+(bookmark?'&bookmark='+encodeURIComponent(bookmark):''),tokens.access_token);
             if (!Array.isArray(pins.items)) throw new Error('pinterest_read_invalid');
             for (const pin of pins.items) {
-              if (!/^[0-9]+$/.test(pin.id) || typeof pin.link!=='string' || !pin.link.includes('/listing/'+attempt.snapshot.listing_id+'/')) continue;
+              if (!/^[0-9]+$/.test(pin.id) || typeof pin.link!=='string' || !matchesListing(pin.link,attempt.snapshot.listing_id)) continue;
               const age=Date.parse(pin.created_at)-Date.parse(attempt.dispatched_at);
               const exact=pin.link===expected.link && pin.board_id===board.id && pin.board_owner?.username?.toLowerCase()===s.handle.toLowerCase() &&
                 pin.title===expected.title && pin.description===expected.description && age>=-1000 && age<=120000;
@@ -131,7 +131,7 @@ export function makePublisher(env, fetcher=fetch, mode='production') {
           const demo=demos[0], matches=[];let bookmark,complete=false;
           for(let page=0;page<10;page++){
             const pins=await get('/boards/'+demo.board_id+'/pins?page_size=100'+(bookmark?'&bookmark='+encodeURIComponent(bookmark):''),tokens.access_token);
-            for(const pin of pins.items||[])if(typeof pin.link==='string' && pin.link.includes('/listing/'+demo.snapshot.listing_id+'/'))matches.push({id:pin.id,created_at:pin.created_at});
+            for(const pin of pins.items||[])if(typeof pin.link==='string' && matchesListing(pin.link,demo.snapshot.listing_id))matches.push({id:pin.id,created_at:pin.created_at});
             bookmark=pins.bookmark;if(!bookmark){complete=true;break;}
           }
           reconciliation={complete,matches};
@@ -141,9 +141,12 @@ export function makePublisher(env, fetcher=fetch, mode='production') {
       const body=payload(s,job.board_id);
       const board=await get('/boards/'+job.board_id,tokens.access_token);
       if(board.id!==job.board_id || board.owner?.username?.toLowerCase()!==s.handle.toLowerCase() || board.privacy!=='PUBLIC' || board.is_ads_only===true)throw new Error('board_mismatch_or_private');
-      // HEAD is unauthenticated, allowlisted and cannot redirect to an internal host.
-      const image=await fetcher(body.media_source.url,{method:'HEAD',redirect:'error',signal:AbortSignal.timeout(10000)});
-      if(!image.ok||!/^image\//i.test(image.headers.get('Content-Type')||''))throw new Error('image_unavailable');
+      if (opsDigest(s.image_url)) {
+        body.media_source = await opsMedia(s.image_url, env('SUPABASE_URL'), key, fetcher);
+      } else {
+        const image = await fetcher(body.media_source.url, {method:'HEAD',redirect:'error',signal:AbortSignal.timeout(10000)});
+        if (!image.ok || !/^image\//i.test(image.headers.get('Content-Type') || '')) throw new Error('image_unavailable');
+      }
       if(await rpc(operation('dispatch_pinterest_publish'),{p_attempt:job.attempt_id})!==true)throw new Error('dispatch_gate');
       dispatched=true;
       // Exactly one POST. Any timeout/HTTP error/invalid response stops for reconciliation.

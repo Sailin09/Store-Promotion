@@ -1,6 +1,11 @@
 name: Replenish verified stock
 on:
   workflow_dispatch:
+    inputs:
+      ops_manifest_digest:
+        description: SHA-256 of a reviewed private Ops batch (optional)
+        required: false
+        type: string
   push:
     branches: [main]
     paths: ['operations/replenishment/batch-*.json', 'scripts/ingest-replenishment.mjs', 'scripts/replenishment-batch.mjs', '.github/workflows/replenish-stock.yml']
@@ -13,6 +18,8 @@ jobs:
   tests:
     uses: ./.github/workflows/publisher-tests.yml
   replenish:
+    env:
+      OPS_MANIFEST_DIGEST: ${{ inputs.ops_manifest_digest }}
     needs: tests
     runs-on: ubuntu-latest
     environment: production
