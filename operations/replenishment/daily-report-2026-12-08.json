@@ -1,0 +1,40 @@
+{
+  "report_date": "2026-12-08",
+  "interval_start": "2026-12-06T02:00:00Z",
+  "logical_cutoff": "2026-12-08T02:00:00Z",
+  "actual_verified_at": "2026-12-08T01:55:22Z",
+  "cutoff_complete": false,
+  "cutoff_uncovered_seconds": 278,
+  "previous_successful_cutoff": "2026-12-06T02:00:00Z",
+  "previous_daily_comment_id": 7469361353,
+  "main_sha": "4143a0941bd4b3375b109f5de0feeb22632b3a5a",
+  "pins_confirmed": {
+    "P1": 4,
+    "P2": 1,
+    "P3": 1,
+    "P4": "0 as of snapshot only",
+    "P5": 1
+  },
+  "pin_snapshot_time": "2026-12-07T16:59:57.393342Z",
+  "replenishment": {
+    "confirmed_inserted": 101,
+    "ops_master_inserted": 96,
+    "nnggoods_inserted": 5,
+    "failed_reported": 0,
+    "per_item_mapping_complete": false,
+    "idempotent_retry_proof_complete": false
+  },
+  "verify": {
+    "run_id": 47769710687,
+    "job_id": 146463009368,
+    "data_time": "2026-12-07T07:11:21Z",
+    "routes": 32,
+    "usable": 110,
+    "target": 96,
+    "gross_route_deficit": 37
+  },
+  "first_deficit_followup_status": "completed",
+  "automation_id": "6adb18502ca08191b0b05f436915aee4",
+  "coverage_complete": false,
+  "cutoff_advanced": false
+}
