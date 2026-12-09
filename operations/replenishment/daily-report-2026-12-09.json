@@ -1,0 +1,43 @@
+{
+  "report_date": "2026-12-09",
+  "interval_start": "2026-12-06T02:00:00Z",
+  "logical_cutoff": "2026-12-09T02:00:00Z",
+  "actual_verified_at": "2026-12-09T02:00:01Z",
+  "publication_snapshot_time": "2026-12-09T00:17:13Z",
+  "coverage_complete": false,
+  "cutoff_advanced": false,
+  "pins_confirmed": {
+    "P1": 9,
+    "P2": 5,
+    "P3": 2,
+    "P4": 1,
+    "P5": 2,
+    "total": 19,
+    "final_interval_total": "unconfirmed"
+  },
+  "replenishment": {
+    "confirmed_unique_queue_ids": 31,
+    "ready": true,
+    "snapshot_matches": true,
+    "per_item_listing_mapping_complete": false,
+    "idempotent_retry_proof_for_29_batch": false
+  },
+  "stock": {
+    "data_time": "2026-12-09T00:17:13Z",
+    "routes": 32,
+    "usable": 125,
+    "target_per_route": 3,
+    "target_total": 96,
+    "estimated_gross_route_deficit": 28
+  },
+  "first_deficit_followup": {
+    "status": "completed",
+    "first_inserted": 2,
+    "retry_inserted": 0,
+    "remaining_deficit": 0
+  },
+  "automation_id": "6adb18502ca08191b0b05f436915aee4",
+  "verify_rerun_requested": true,
+  "verify_rerun_result": "accepted; jobs query returned empty array; no new database logs available",
+  "note": "Do not advance last_successful_cutoff; repeat interval from 2026-12-06T02:00:00Z."
+}
