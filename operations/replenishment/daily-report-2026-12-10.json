@@ -1,0 +1,62 @@
+{
+  "report_date": "2026-12-10",
+  "interval_start": "2026-12-06T02:00:00Z",
+  "logical_cutoff": "2026-12-10T02:00:00Z",
+  "actual_verified_at": "2026-12-10T02:02:01Z",
+  "publication_snapshot_time": "2026-12-10T01:30:34.957958Z",
+  "publication_coverage_complete": false,
+  "publication_uncovered_seconds": 1765,
+  "pins_confirmed": {
+    "P1": 12,
+    "P2": 8,
+    "P3": 5,
+    "P4": 2,
+    "P5": 3,
+    "total": 30,
+    "final_interval_total": "at_least_30_unconfirmed_after_snapshot"
+  },
+  "replenishment": {
+    "confirmed_inserted_by_batch_receipts": 132,
+    "ops_master": 96,
+    "nnggoods": 5,
+    "dec8_itemized_queue_ids": 31,
+    "failed_reported": 0,
+    "per_item_mapping_complete": false,
+    "idempotent_retry_proof_complete": false,
+    "dec9_dec10_new_insertions": "unconfirmed"
+  },
+  "stock": {
+    "data_time": "2026-12-10T01:30:34.957958Z",
+    "routes": 32,
+    "usable": 140,
+    "target_per_route": 3,
+    "target_total": 96,
+    "gross_route_deficit": 24
+  },
+  "dedicated_verify": {
+    "run_id": 47769710687,
+    "job_id": 146463009368,
+    "data_time": "2026-12-07T07:11:21Z",
+    "usable": 110,
+    "target": 96,
+    "gross_route_deficit": 37,
+    "no_newer_run_found": true
+  },
+  "publication_cloud_run": {
+    "run_id": 48448864063,
+    "job_id": 148819811026,
+    "job_conclusion": "success",
+    "mode": "stock",
+    "head_sha": "24962217506476edb1eb32a8f07230ddceaa6d43",
+    "artifact_id": 16355553905
+  },
+  "first_deficit_followup": {
+    "status": "completed",
+    "first_inserted": 2,
+    "retry_inserted": 0,
+    "remaining_deficit": 0
+  },
+  "automation_id": "6adb18502ca08191b0b05f436915aee4",
+  "cutoff_advanced": false,
+  "note": "Keep last_successful_cutoff unchanged at 2026-12-06T02:00:00Z. Publication snapshot ends 29m25s before cutoff; dedicated Verify stale; later replenishment item-level evidence incomplete."
+}
