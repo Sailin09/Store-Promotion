@@ -19,3 +19,7 @@ verify_jwt = false
 
 [functions.pinterest-trial-demo]
 verify_jwt = false
+
+# The OAuth callback is public. The publishing route independently authenticates the scheduler.
+[functions.facebook-pages]
+verify_jwt = false
