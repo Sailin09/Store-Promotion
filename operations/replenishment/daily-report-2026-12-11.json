@@ -1,0 +1,442 @@
+{
+  "report_date": "2026-12-11",
+  "logical_cutoff": "2026-12-11T02:00:00Z",
+  "interval_start": "2026-12-06T02:00:00Z",
+  "interval_end_exclusive": "2026-12-11T02:00:00Z",
+  "actual_verified_at": "2026-12-11T02:02:02.326Z",
+  "publication_pin_count": 39,
+  "publication_counts": {
+    "P1": 15,
+    "P2": 11,
+    "P3": 7,
+    "P4": 2,
+    "P5": 4
+  },
+  "pins": [
+    {
+      "account": "P1",
+      "handle": "icyndizhang",
+      "shop": "DanyHomeDesign",
+      "listing_id": "1850549017",
+      "etsy_url": "https://www.etsy.com/listing/1850549017",
+      "pin_id": "801218590010198813",
+      "pin_url": "https://www.pinterest.com/pin/801218590010198813/",
+      "published_at": "2026-12-06T02:05:02.603363Z"
+    },
+    {
+      "account": "P1",
+      "handle": "icyndizhang",
+      "shop": "WOGOL",
+      "listing_id": "4334264915",
+      "etsy_url": "https://www.etsy.com/listing/4334264915",
+      "pin_id": "801218590010205207",
+      "pin_url": "https://www.pinterest.com/pin/801218590010205207/",
+      "published_at": "2026-12-06T13:00:04.449871Z"
+    },
+    {
+      "account": "P1",
+      "handle": "icyndizhang",
+      "shop": "beou",
+      "listing_id": "4513969343",
+      "etsy_url": "https://www.etsy.com/listing/4513969343",
+      "pin_id": "801218590010215317",
+      "pin_url": "https://www.pinterest.com/pin/801218590010215317/",
+      "published_at": "2026-12-07T00:00:05.427059Z"
+    },
+    {
+      "account": "P1",
+      "handle": "icyndizhang",
+      "shop": "CustomCurtainsStudio",
+      "listing_id": "4318913374",
+      "etsy_url": "https://www.etsy.com/listing/4318913374",
+      "pin_id": "801218590010216639",
+      "pin_url": "https://www.pinterest.com/pin/801218590010216639/",
+      "published_at": "2026-12-07T02:05:03.108312Z"
+    },
+    {
+      "account": "P1",
+      "handle": "icyndizhang",
+      "shop": "ChicDecorHK",
+      "listing_id": "4450232183",
+      "etsy_url": "https://www.etsy.com/listing/4450232183",
+      "pin_id": "801218590010223780",
+      "pin_url": "https://www.pinterest.com/pin/801218590010223780/",
+      "published_at": "2026-12-07T13:00:04.753883Z"
+    },
+    {
+      "account": "P1",
+      "handle": "icyndizhang",
+      "shop": "DanyHomeDesign",
+      "listing_id": "4363667019",
+      "etsy_url": "https://www.etsy.com/listing/4363667019",
+      "pin_id": "801218590010232567",
+      "pin_url": "https://www.pinterest.com/pin/801218590010232567/",
+      "published_at": "2026-12-08T00:00:04.721087Z"
+    },
+    {
+      "account": "P1",
+      "handle": "icyndizhang",
+      "shop": "FrenchStyleDecor",
+      "listing_id": "4586862091",
+      "etsy_url": "https://www.etsy.com/listing/4586862091",
+      "pin_id": "801218590010233567",
+      "pin_url": "https://www.pinterest.com/pin/801218590010233567/",
+      "published_at": "2026-12-08T02:05:03.013407Z"
+    },
+    {
+      "account": "P1",
+      "handle": "icyndizhang",
+      "shop": "GavinHome",
+      "listing_id": "1310230212",
+      "etsy_url": "https://www.etsy.com/listing/1310230212",
+      "pin_id": "801218590010240141",
+      "pin_url": "https://www.pinterest.com/pin/801218590010240141/",
+      "published_at": "2026-12-08T13:00:04.694725Z"
+    },
+    {
+      "account": "P1",
+      "handle": "icyndizhang",
+      "shop": "HeyDream",
+      "listing_id": "4453137591",
+      "etsy_url": "https://www.etsy.com/listing/4453137591",
+      "pin_id": "801218590010249132",
+      "pin_url": "https://www.pinterest.com/pin/801218590010249132/",
+      "published_at": "2026-12-09T00:00:06.009255Z"
+    },
+    {
+      "account": "P1",
+      "handle": "icyndizhang",
+      "shop": "KorusStore",
+      "listing_id": "4405714144",
+      "etsy_url": "https://www.etsy.com/listing/4405714144",
+      "pin_id": "801218590010250416",
+      "pin_url": "https://www.pinterest.com/pin/801218590010250416/",
+      "published_at": "2026-12-09T02:05:02.098768Z"
+    },
+    {
+      "account": "P1",
+      "handle": "icyndizhang",
+      "shop": "FrenchStyleDecor",
+      "listing_id": "1884132251",
+      "etsy_url": "https://www.etsy.com/listing/1884132251",
+      "pin_id": "801218590010258242",
+      "pin_url": "https://www.pinterest.com/pin/801218590010258242/",
+      "published_at": "2026-12-09T13:00:03.778549Z"
+    },
+    {
+      "account": "P1",
+      "handle": "icyndizhang",
+      "shop": "StellaGoodsGifts",
+      "listing_id": "4623827652",
+      "etsy_url": "https://www.etsy.com/listing/4623827652",
+      "pin_id": "801218590010266708",
+      "pin_url": "https://www.pinterest.com/pin/801218590010266708/",
+      "published_at": "2026-12-10T00:00:06.896828Z"
+    },
+    {
+      "account": "P1",
+      "handle": "icyndizhang",
+      "shop": "AmyHomeCrafts",
+      "listing_id": "1626274567",
+      "etsy_url": "https://www.etsy.com/listing/1626274567",
+      "pin_id": "801218590010268193",
+      "pin_url": "https://www.pinterest.com/pin/801218590010268193/",
+      "published_at": "2026-12-10T02:05:03.362637Z"
+    },
+    {
+      "account": "P1",
+      "handle": "icyndizhang",
+      "shop": "beou",
+      "listing_id": "1715619229",
+      "etsy_url": "https://www.etsy.com/listing/1715619229",
+      "pin_id": "801218590010275424",
+      "pin_url": "https://www.pinterest.com/pin/801218590010275424/",
+      "published_at": "2026-12-10T13:00:06.561937Z"
+    },
+    {
+      "account": "P1",
+      "handle": "icyndizhang",
+      "shop": "CustomCurtainsStudio",
+      "listing_id": "1807817608",
+      "etsy_url": "https://www.etsy.com/listing/1807817608",
+      "pin_id": "801218590010284033",
+      "pin_url": "https://www.pinterest.com/pin/801218590010284033/",
+      "published_at": "2026-12-11T00:00:05.647353Z"
+    },
+    {
+      "account": "P2",
+      "handle": "sailing_981",
+      "shop": "Adamideal",
+      "listing_id": "4523335419",
+      "etsy_url": "https://www.etsy.com/listing/4523335419",
+      "pin_id": "863494928599964570",
+      "pin_url": "https://www.pinterest.com/pin/863494928599964570/",
+      "published_at": "2026-12-07T13:10:02.868466Z"
+    },
+    {
+      "account": "P2",
+      "handle": "sailing_981",
+      "shop": "KoltCraftStudio",
+      "listing_id": "1769969804",
+      "etsy_url": "https://www.etsy.com/listing/1769969804",
+      "pin_id": "863494928599972409",
+      "pin_url": "https://www.pinterest.com/pin/863494928599972409/",
+      "published_at": "2026-12-08T00:05:03.760706Z"
+    },
+    {
+      "account": "P2",
+      "handle": "sailing_981",
+      "shop": "LambertHouse",
+      "listing_id": "1801591171",
+      "etsy_url": "https://www.etsy.com/listing/1801591171",
+      "pin_id": "863494928599973520",
+      "pin_url": "https://www.pinterest.com/pin/863494928599973520/",
+      "published_at": "2026-12-08T02:10:03.071098Z"
+    },
+    {
+      "account": "P2",
+      "handle": "sailing_981",
+      "shop": "WoodHomeLiang",
+      "listing_id": "1748111783",
+      "etsy_url": "https://www.etsy.com/listing/1748111783",
+      "pin_id": "863494928599979363",
+      "pin_url": "https://www.pinterest.com/pin/863494928599979363/",
+      "published_at": "2026-12-08T13:05:03.474777Z"
+    },
+    {
+      "account": "P2",
+      "handle": "sailing_981",
+      "shop": "HibiChStudio",
+      "listing_id": "4559684799",
+      "etsy_url": "https://www.etsy.com/listing/4559684799",
+      "pin_id": "863494928599987986",
+      "pin_url": "https://www.pinterest.com/pin/863494928599987986/",
+      "published_at": "2026-12-09T00:05:02.853903Z"
+    },
+    {
+      "account": "P2",
+      "handle": "sailing_981",
+      "shop": "KoltCraftStudio",
+      "listing_id": "1850901097",
+      "etsy_url": "https://www.etsy.com/listing/1850901097",
+      "pin_id": "863494928599989225",
+      "pin_url": "https://www.pinterest.com/pin/863494928599989225/",
+      "published_at": "2026-12-09T02:10:04.493562Z"
+    },
+    {
+      "account": "P2",
+      "handle": "sailing_981",
+      "shop": "LambertHouse",
+      "listing_id": "4314277398",
+      "etsy_url": "https://www.etsy.com/listing/4314277398",
+      "pin_id": "863494928599995612",
+      "pin_url": "https://www.pinterest.com/pin/863494928599995612/",
+      "published_at": "2026-12-09T13:05:04.143251Z"
+    },
+    {
+      "account": "P2",
+      "handle": "sailing_981",
+      "shop": "WoodHomeLiang",
+      "listing_id": "1783435085",
+      "etsy_url": "https://www.etsy.com/listing/1783435085",
+      "pin_id": "863494928600003670",
+      "pin_url": "https://www.pinterest.com/pin/863494928600003670/",
+      "published_at": "2026-12-10T00:05:03.813166Z"
+    },
+    {
+      "account": "P2",
+      "handle": "sailing_981",
+      "shop": "Adamideal",
+      "listing_id": "4540300724",
+      "etsy_url": "https://www.etsy.com/listing/4540300724",
+      "pin_id": "863494928600004795",
+      "pin_url": "https://www.pinterest.com/pin/863494928600004795/",
+      "published_at": "2026-12-10T02:10:04.082232Z"
+    },
+    {
+      "account": "P2",
+      "handle": "sailing_981",
+      "shop": "KoltCraftStudio",
+      "listing_id": "1841077245",
+      "etsy_url": "https://www.etsy.com/listing/1841077245",
+      "pin_id": "863494928600010161",
+      "pin_url": "https://www.pinterest.com/pin/863494928600010161/",
+      "published_at": "2026-12-10T13:05:04.290061Z"
+    },
+    {
+      "account": "P2",
+      "handle": "sailing_981",
+      "shop": "LambertHouse",
+      "listing_id": "1803034985",
+      "etsy_url": "https://www.etsy.com/listing/1803034985",
+      "pin_id": "863494928600018210",
+      "pin_url": "https://www.pinterest.com/pin/863494928600018210/",
+      "published_at": "2026-12-11T00:05:04.271601Z"
+    },
+    {
+      "account": "P3",
+      "handle": "mydecorshop",
+      "shop": "CellaHo",
+      "listing_id": "4540684453",
+      "etsy_url": "https://www.etsy.com/listing/4540684453",
+      "pin_id": "499618152434545516",
+      "pin_url": "https://www.pinterest.com/pin/499618152434545516/",
+      "published_at": "2026-12-07T13:15:03.779715Z"
+    },
+    {
+      "account": "P3",
+      "handle": "mydecorshop",
+      "shop": "CellaHo",
+      "listing_id": "4540725659",
+      "etsy_url": "https://www.etsy.com/listing/4540725659",
+      "pin_id": "499618152434551199",
+      "pin_url": "https://www.pinterest.com/pin/499618152434551199/",
+      "published_at": "2026-12-08T13:20:05.008812Z"
+    },
+    {
+      "account": "P3",
+      "handle": "mydecorshop",
+      "shop": "LoomGoStudio",
+      "listing_id": "4572996375",
+      "etsy_url": "https://www.etsy.com/listing/4572996375",
+      "pin_id": "499618152434554488",
+      "pin_url": "https://www.pinterest.com/pin/499618152434554488/",
+      "published_at": "2026-12-09T00:10:03.363786Z"
+    },
+    {
+      "account": "P3",
+      "handle": "mydecorshop",
+      "shop": "CellaHo",
+      "listing_id": "4540718199",
+      "etsy_url": "https://www.etsy.com/listing/4540718199",
+      "pin_id": "499618152434557432",
+      "pin_url": "https://www.pinterest.com/pin/499618152434557432/",
+      "published_at": "2026-12-09T13:25:04.494952Z"
+    },
+    {
+      "account": "P3",
+      "handle": "mydecorshop",
+      "shop": "LoomGoStudio",
+      "listing_id": "4363950178",
+      "etsy_url": "https://www.etsy.com/listing/4363950178",
+      "pin_id": "499618152434561234",
+      "pin_url": "https://www.pinterest.com/pin/499618152434561234/",
+      "published_at": "2026-12-10T00:15:05.515606Z"
+    },
+    {
+      "account": "P3",
+      "handle": "mydecorshop",
+      "shop": "CellaHo",
+      "listing_id": "4487254031",
+      "etsy_url": "https://www.etsy.com/listing/4487254031",
+      "pin_id": "499618152434564255",
+      "pin_url": "https://www.pinterest.com/pin/499618152434564255/",
+      "published_at": "2026-12-10T13:30:03.318973Z"
+    },
+    {
+      "account": "P3",
+      "handle": "mydecorshop",
+      "shop": "LoomGoStudio",
+      "listing_id": "4390457392",
+      "etsy_url": "https://www.etsy.com/listing/4390457392",
+      "pin_id": "499618152434567399",
+      "pin_url": "https://www.pinterest.com/pin/499618152434567399/",
+      "published_at": "2026-12-11T00:20:04.990752Z"
+    },
+    {
+      "account": "P4",
+      "handle": "cindyzhang62",
+      "shop": "QuGifts",
+      "listing_id": "4399009375",
+      "etsy_url": "https://www.etsy.com/listing/4399009375",
+      "pin_id": "675399275415295371",
+      "pin_url": "https://www.pinterest.com/pin/675399275415295371/",
+      "published_at": "2026-12-08T13:15:03.692443Z"
+    },
+    {
+      "account": "P4",
+      "handle": "cindyzhang62",
+      "shop": "QuGifts",
+      "listing_id": "4535556837",
+      "etsy_url": "https://www.etsy.com/listing/4535556837",
+      "pin_id": "675399275415312983",
+      "pin_url": "https://www.pinterest.com/pin/675399275415312983/",
+      "published_at": "2026-12-09T13:20:03.215122Z"
+    },
+    {
+      "account": "P5",
+      "handle": "ivy5205",
+      "shop": "NngGoods",
+      "listing_id": "4626809322",
+      "etsy_url": "https://www.etsy.com/listing/4626809322",
+      "pin_id": "713820609738362546",
+      "pin_url": "https://www.pinterest.com/pin/713820609738362546/",
+      "published_at": "2026-12-07T13:05:05.468527Z"
+    },
+    {
+      "account": "P5",
+      "handle": "ivy5205",
+      "shop": "NngGoods",
+      "listing_id": "4626799413",
+      "etsy_url": "https://www.etsy.com/listing/4626799413",
+      "pin_id": "713820609738380938",
+      "pin_url": "https://www.pinterest.com/pin/713820609738380938/",
+      "published_at": "2026-12-08T13:10:03.574262Z"
+    },
+    {
+      "account": "P5",
+      "handle": "ivy5205",
+      "shop": "NngGoods",
+      "listing_id": "4626797517",
+      "etsy_url": "https://www.etsy.com/listing/4626797517",
+      "pin_id": "713820609738398974",
+      "pin_url": "https://www.pinterest.com/pin/713820609738398974/",
+      "published_at": "2026-12-09T13:15:04.319886Z"
+    },
+    {
+      "account": "P5",
+      "handle": "ivy5205",
+      "shop": "NngGoods",
+      "listing_id": "4626813806",
+      "etsy_url": "https://www.etsy.com/listing/4626813806",
+      "pin_id": "713820609738416955",
+      "pin_url": "https://www.pinterest.com/pin/713820609738416955/",
+      "published_at": "2026-12-10T13:20:05.008772Z"
+    }
+  ],
+  "replenishment_interval_confirmed_insertions": [
+    {
+      "shop": "NngGoods",
+      "listing_id": "4634941616",
+      "etsy_url": "https://www.etsy.com/listing/4634941616",
+      "account": "P5",
+      "handle": "ivy5205",
+      "board_name": "Furniture",
+      "board_id": "713820678377803412",
+      "queue_id": "a4d599ba-6eb4-489b-a870-2615d39050e8",
+      "queue_status": "ready",
+      "snapshot_matches": true,
+      "source_matches": true,
+      "listing_checked_at": "2026-12-10T03:02:50Z",
+      "reviewed_at": "2026-12-10T03:05:12.325799Z",
+      "first_inserted": 1,
+      "retry_inserted": 0,
+      "run_id": 48461512400,
+      "job_id": 148862954371
+    }
+  ],
+  "stock": {
+    "route_count": 32,
+    "usable": 132,
+    "target": 96,
+    "route_deficit": 24,
+    "deficit_routes": 11,
+    "zero_deficit_routes": 21
+  },
+  "first_deficit_followup_status": "completed",
+  "verify_run_id": 48461628342,
+  "verify_job_id": 149679332764,
+  "coverage_complete": false,
+  "cutoff_advanced": false,
+  "main_sha": "22bd23ac5ce9441595bd0faf35e6c93a10d69591"
+}
