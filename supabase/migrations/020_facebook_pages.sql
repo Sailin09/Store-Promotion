@@ -111,10 +111,10 @@ begin
  if not found then raise exception 'Receipt mismatch'; end if;
 end $$;
 
-create function public.facebook_pending_receipts() returns jsonb language plpgsql security definer set search_path='' as $
+create function public.facebook_pending_receipts() returns jsonb language plpgsql security definer set search_path='' as $$
 begin return (select coalesce(jsonb_agg(jsonb_build_object('variant',d.variant_id,'page',d.page_id,'post',d.post_id,'token',s.decrypted_secret)),'[]'::jsonb)
  from public.facebook_deliveries d join public.facebook_pages f on f.handle=d.handle and f.page_id=d.page_id and f.enabled
- join vault.decrypted_secrets s on s.id=f.token_secret where d.published_at is null and d.post_id is not null); end $;
+ join vault.decrypted_secrets s on s.id=f.token_secret where d.published_at is null and d.post_id is not null); end $$;
 
 create function public.facebook_confirm(p_variant uuid,p_post text,p_time timestamptz,p_url text) returns void
 language plpgsql security definer set search_path='' as $$
