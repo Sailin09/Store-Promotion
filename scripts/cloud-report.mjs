@@ -105,11 +105,20 @@ async function main() {
  if(evening&&snapshot&&recovery.length)coverage=runCoverage();
  let body=renderReport(snapshot||final,stock,recovery,coverage);
  if(snapshot) body+='\n---\n## 补偿检查后的实时结果\n'+renderReport(final,stock,[],coverage);
+ let facebook=null;
+ body+='\n## Facebook 主页（北京时间，昨日及今日）\n';
+ try {
+  facebook=JSON.parse(sql(readFileSync(new URL('./facebook-report.sql',import.meta.url),'utf8')));
+  for(const page of facebook){
+   body+=`- ${page.handle} · ${page.slot} · ${page.enabled?'已连接':'等待授权'} · 已核实 ${page.posts.length} 条 · 待核实 ${page.held} 条\n`;
+   for(const post of page.posts) body+=`  - [${post.local_time} · ${post.id}](${post.url})\n`;
+  }
+ } catch { body+='Facebook 发布历史暂时无法核实。\n'; }
  const run=`https://github.com/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
  body+=`\n[本次云端运行](${run})\n`;
  mkdirSync('cloud-output',{recursive:true});
  writeFileSync('cloud-output/report.md',body);
- writeFileSync('cloud-output/report.json',JSON.stringify({snapshot,final,stock,recovery,coverage},null,2));
+ writeFileSync('cloud-output/report.json',JSON.stringify({snapshot,final,stock,recovery,coverage,facebook},null,2));
  if(process.env.GITHUB_STEP_SUMMARY)appendFileSync(process.env.GITHUB_STEP_SUMMARY,body);
  const title=evening?`Pinterest ${reportDay} 21:35 发布复核`:'Pinterest 云端库存与运行状态';
  const headers={Authorization:`Bearer ${process.env.GITHUB_TOKEN}`,Accept:'application/vnd.github+json','Content-Type':'application/json','X-GitHub-Api-Version':'2022-11-28'};
