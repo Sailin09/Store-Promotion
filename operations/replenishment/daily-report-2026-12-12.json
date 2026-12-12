@@ -1,0 +1,72 @@
+{
+  "report_date": "2026-12-12",
+  "logical_cutoff": "2026-12-12T02:00:00Z",
+  "interval_start": "2026-12-06T02:00:00Z",
+  "interval_end_exclusive": "2026-12-12T02:00:00Z",
+  "actual_verified_at": "2026-12-12T02:03:24Z",
+  "publication_pin_count": 48,
+  "publication_counts": {
+    "P1": 18,
+    "P2": 14,
+    "P3": 9,
+    "P4": 2,
+    "P5": 5
+  },
+  "replenishment": {
+    "confirmed_aggregate_insertions": 23,
+    "fully_item_verified_insertions": 1,
+    "known_item": {
+      "shop": "NngGoods",
+      "listing_id": "4634941616",
+      "account": "P5",
+      "handle": "ivy5205",
+      "board_name": "Furniture",
+      "board_id": "713820678377803412",
+      "queue_id": "a4d599ba-6eb4-489b-a870-2615d39050e8",
+      "queue_status": "ready",
+      "snapshot_matches": true,
+      "source_matches": true,
+      "listing_checked_at": "2026-12-10T03:02:50Z",
+      "reviewed_at": "2026-12-10T03:05:12.325799Z",
+      "first_inserted": 1,
+      "retry_inserted": 0,
+      "run_id": 48461512400,
+      "job_id": 148862954371
+    },
+    "aggregate_runs": [
+      {
+        "run_id": 48696235298,
+        "job_id": 149684184457,
+        "inserted": 10
+      },
+      {
+        "run_id": 48696725706,
+        "job_id": 149685886575,
+        "inserted": 10
+      },
+      {
+        "run_id": 48697123978,
+        "job_id": 149687249077,
+        "inserted": 3
+      }
+    ],
+    "item_level_mapping_complete": false
+  },
+  "stock": {
+    "route_count": 32,
+    "usable": 146,
+    "target": 96,
+    "route_deficit": 19,
+    "deficit_routes": 7,
+    "zero_deficit_routes": 25
+  },
+  "first_deficit_followup_status": "completed",
+  "verify_run_id": 48461628342,
+  "verify_attempt": 3,
+  "verify_job_id": 150445515091,
+  "publication_snapshot_run_id": 48916512415,
+  "publication_snapshot_job_id": 150444954098,
+  "coverage_complete": false,
+  "cutoff_advanced": false,
+  "main_sha": "f863a111c644f516ddd65269c3f77e280dbb317f"
+}
