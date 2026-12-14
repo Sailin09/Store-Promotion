@@ -110,7 +110,8 @@ async function main() {
  try {
   facebook=JSON.parse(sql(readFileSync(new URL('./facebook-report.sql',import.meta.url),'utf8')));
   for(const page of facebook){
-   body+=`- ${page.handle} · ${page.slot} · ${page.enabled?'已连接':'等待授权'} · 已核实 ${page.posts.length} 条 · 待核实 ${page.held} 条\n`;
+   const waiting = page.enabled ? '' : ` · 待授权草稿 ${page.awaiting_authorization} 条（其中复核有效 ${page.reviewed_waiting} 条）`;
+   body+=`- ${page.handle} · ${page.slot} · ${page.enabled?'已连接':'等待授权'}${waiting} · 已核实 ${page.posts.length} 条 · 待核实 ${page.held} 条\n`;
    for(const post of page.posts) body+=`  - [${post.local_time} · ${post.id}](${post.url})\n`;
   }
  } catch { body+='Facebook 发布历史暂时无法核实。\n'; }

@@ -39,4 +39,5 @@ begin
  perform public.facebook_confirm(v,'1234_567',now(),'https://www.facebook.com/fixture/posts/567');
  if (select count(*) from public.publish_history where content_variant_id=v)<>1 then raise exception 'Invalid publication history'; end if;
 end $$;
+\ir ../scripts/facebook-report.sql
 rollback;
