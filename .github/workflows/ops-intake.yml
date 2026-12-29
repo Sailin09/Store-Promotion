@@ -1,0 +1,36 @@
+name: OPS store registry and reviewed stock
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        type: choice
+        options: [preview, register, stock, audit]
+        required: true
+      payload:
+        description: 'JSON array of public shop or reviewed listing data only. No credentials.'
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: ops-registry
+  cancel-in-progress: false
+jobs:
+  intake:
+    if: github.repository == 'Sailin09/Store-Promotion' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: command -v psql || (sudo apt-get update && sudo apt-get install -y postgresql-client)
+      - name: Validate and synchronize
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          SUPABASE_ACCESS_TOKEN: ${{ inputs.operation == 'stock' && secrets.SUPABASE_ACCESS_TOKEN || '' }}
+        run: python3 scripts/ops_intake.py
